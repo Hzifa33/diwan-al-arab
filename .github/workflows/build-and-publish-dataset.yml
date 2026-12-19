@@ -58,20 +58,19 @@ jobs:
 
       - name: Download source Arabic poetry corpus
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_URL: ${{ inputs.source_url }}
         run: |
           mkdir -p downloads
           if [ -n "$SOURCE_URL" ]; then
-            URL="$SOURCE_URL"
+            echo "Downloading source corpus from custom SOURCE_URL..."
+            curl -fSL --retry 3 --retry-delay 5 -o downloads/source-corpus.db.xz "$SOURCE_URL"
           else
-            # Prefer existing compact edition in Diwan Al-Arab releases if available, else bootstrap from upstream v13 archive
-            URL="https://github.com/${{ github.repository }}/releases/latest/download/diwan-al-arab-compact.db.xz"
-            if ! curl -fsIL "$URL" >/dev/null 2>&1; then
-              URL="https://github.com/Hzifa33/bayt-al-qaseed-beta/releases/download/corpus-v2-beta/bayt_qafiyah_merged.db.xz"
-            fi
+            echo "Downloading canonical compact corpus from Diwan Al-Arab releases..."
+            gh release download --repo "${{ github.repository }}" \
+              -p "diwan-al-arab-compact.db.xz" \
+              -O downloads/source-corpus.db.xz
           fi
-          echo "Downloading source corpus..."
-          curl -fSL --retry 3 --retry-delay 5 -o downloads/source-corpus.db.xz "$URL"
           ls -lh downloads/source-corpus.db.xz
 
       - name: Convert corpus into all 21 open developer & research formats
