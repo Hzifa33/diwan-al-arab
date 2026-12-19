@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Query 5.62 million Arabic verses in < 1 second using DuckDB directly over Parquet!
+Query 5.63 million Arabic verses in < 1 second using DuckDB directly over Diwan Al-Arab Parquet!
 
 Install:
     pip install duckdb
 
 Download:
-    gh release download v1.0.0 -R Hzifa33/bayt-al-qaseed-dataset -p "*.parquet" -D downloads/
+    gh release download v2.0.0 -R Hzifa33/diwan-al-arab -p "*.parquet" -D downloads/
 """
 
 import duckdb
@@ -54,7 +54,19 @@ print(
     )
 )
 
-print("\n=== 4. Search Verses Containing 'الليل' and 'النجوم' ===")
+print("\n=== 4. Top Curated Feeling Verses (أطلس المشاعر) ===")
+print(
+    con.sql(
+        """
+        SELECT feeling_name, poet_name, sadr, ajuz
+        FROM 'downloads/feeling_verses.parquet'
+        ORDER BY rank_score DESC
+        LIMIT 8
+        """
+    )
+)
+
+print("\n=== 5. Search Verses Containing 'الليل' and 'النجوم' ===")
 print(
     con.sql(
         """

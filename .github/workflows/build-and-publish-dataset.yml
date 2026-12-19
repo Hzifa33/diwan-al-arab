@@ -1,18 +1,18 @@
-name: Build & Publish Multi-Format Dataset Release
+name: Build & Publish Diwan Al-Arab Multi-Format Release
 
 on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Release tag to publish (e.g. v1.0.0)"
+        description: "Release tag to publish (e.g. v2.0.0)"
         required: true
-        default: "v1.0.0"
-      source_tag:
-        description: "Source release tag in Hzifa33/bayt-al-qaseed"
-        required: true
-        default: "corpus-expanded-v1"
+        default: "v2.0.0"
+      source_url:
+        description: "Direct URL to compact source SQLite (.db.xz) to convert"
+        required: false
+        default: ""
       commit_samples:
-        description: "Commit updated lightweight taxonomies, manifest & samples to main"
+        description: "Commit updated lightweight taxonomies, manifest, croissant & samples to main"
         type: boolean
         default: true
       publish_release:
@@ -24,12 +24,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: dataset-build-${{ github.ref }}
+  group: diwan-dataset-build-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build-and-publish:
-    name: Export, Verify & Publish All Formats
+    name: Export, Verify & Publish All Open Formats
     runs-on: ubuntu-latest
 
     steps:
@@ -56,22 +56,30 @@ jobs:
           python3 -m pip install --upgrade pip
           pip install --no-cache-dir pyarrow zstandard
 
-      - name: Download official corpus from Hzifa33/bayt-al-qaseed
+      - name: Download source Arabic poetry corpus
         env:
-          SOURCE_TAG: ${{ inputs.source_tag || 'corpus-expanded-v1' }}
+          SOURCE_URL: ${{ inputs.source_url }}
         run: |
           mkdir -p downloads
-          URL="https://github.com/Hzifa33/bayt-al-qaseed/releases/download/${SOURCE_TAG}/bayt_qafiyah_merged.db.xz"
-          echo "Downloading ${URL}..."
-          curl -fSL --retry 3 --retry-delay 5 -o downloads/bayt_qafiyah_merged.db.xz "$URL"
-          ls -lh downloads/bayt_qafiyah_merged.db.xz
+          if [ -n "$SOURCE_URL" ]; then
+            URL="$SOURCE_URL"
+          else
+            # Prefer existing compact edition in Diwan Al-Arab releases if available, else bootstrap from upstream v13 archive
+            URL="https://github.com/${{ github.repository }}/releases/latest/download/diwan-al-arab-compact.db.xz"
+            if ! curl -fsIL "$URL" >/dev/null 2>&1; then
+              URL="https://github.com/Hzifa33/bayt-al-qaseed-beta/releases/download/corpus-v2-beta/bayt_qafiyah_merged.db.xz"
+            fi
+          fi
+          echo "Downloading source corpus..."
+          curl -fSL --retry 3 --retry-delay 5 -o downloads/source-corpus.db.xz "$URL"
+          ls -lh downloads/source-corpus.db.xz
 
-      - name: Convert database into all developer formats
+      - name: Convert corpus into all 21 open developer & research formats
         env:
-          RELEASE_TAG: ${{ inputs.release_tag || 'v1.0.0' }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'v2.0.0' }}
         run: |
           python3 scripts/export_formats.py \
-            --input downloads/bayt_qafiyah_merged.db.xz \
+            --input downloads/source-corpus.db.xz \
             --dist dist \
             --repo-root . \
             --tag "$RELEASE_TAG" \
@@ -83,22 +91,22 @@ jobs:
         run: |
           python3 scripts/verify_exports.py --dist dist --repo-root .
 
-      - name: Commit lightweight taxonomies, samples & manifest to repository
+      - name: Commit lightweight taxonomies, samples, croissant & manifest to repository
         if: ${{ inputs.commit_samples != false }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/taxonomies/ data/manifest.json samples/
+          git add data/taxonomies/ data/manifest.json data/croissant.json samples/
           if git diff --cached --quiet; then
             echo "No changes in taxonomies/samples/manifest."
           else
-            git commit -m "chore(data): update taxonomies, manifest & samples for ${{ inputs.release_tag || 'v1.0.0' }} [skip ci]"
+            git commit -m "chore(data): update Diwan Al-Arab taxonomies, manifest & samples for ${{ inputs.release_tag || 'v2.0.0' }} [skip ci]"
             git push origin HEAD:main
           fi
 
       - name: Generate Release Notes & Step Summary
         env:
-          RELEASE_TAG: ${{ inputs.release_tag || 'v1.0.0' }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'v2.0.0' }}
         run: |
           python3 - <<'PY'
           import json, os
@@ -109,16 +117,19 @@ jobs:
           tag = os.environ["RELEASE_TAG"]
 
           lines = [
-              f"الإصدار **{tag}** من قاعدة بيانات **[بيت القصيد](https://github.com/Hzifa33/bayt-al-qaseed)** للمطوّرين والباحثين.",
+              f"الإصدار الرسمي **{tag}** من موسوعة **[ديوان العرب (Diwan Al-Arab)](https://github.com/Hzifa33/diwan-al-arab)** — أكبر مكتبة شعر عربي مفتوحة المصدر للمطوّرين والباحثين والذكاء الاصطناعي.",
               "",
-              f"يضمّ هذا الإصدار **`{c['verses']:,}` بيتاً شعرياً** و**`{c['poems']:,}` قصيدة** لـ **`{c['poets']:,}` شاعراً وشاعرة** عبر **`{c['eras']}` عصراً** و**`{c['meters']}` بحراً** و**`{c['rhymes']}` رويّاً** و**`{c['themes']}` أغراض** و**`{c['feelings']}` شعوراً**، متاحةً بصيغ `SQLite` و`JSONL` و`JSON` و`Parquet` و`CSV` والنصّ الصريح.",
+              f"يضمّ هذا الإصدار **`{c['verses']:,}` بيتاً شعرياً** و**`{c['poems']:,}` قصيدة** لـ **`{c['poets']:,}` شاعراً وشاعرة** عبر **`{c['eras']}` عصراً أدبياً** و**`{c['meters']}` بحراً عروضياً** و**`{c['rhymes']}` قافيةً** و**`{c['themes']}` أغراض** و**`{c['collections']}` مختارةً أدبية** و**`{c['feelings']}` شعوراً** (`{c['feeling_verses']:,}` بيت مصنّف شعورياً)، متاحةً بصيغ `SQLite` و`Apache Parquet` و`JSONL` و`JSON` و`CSV` والنصّ الصريح و`MLCommons Croissant`.",
               "",
-              "### الملفات المتوفرة",
+              "### الملفات المتوفرة (٢١ ملفاً مفحوصاً)",
               "",
           ]
           for a in m["assets"]:
               lines.append(f"- `{a['name']}` — `{a['size_mb']:.2f} MB` (`{a['sha256'][:12]}…`)")
           lines += [
+              "- `manifest.json` — فهرس البيانات والأحجام وبصمات الملفات",
+              "- `croissant.json` — البيانات الوصفية القياسية لمنصّات الأبحاث والذكاء الاصطناعي",
+              "- `SHA256SUMS.txt` — بصمات التحقّق لجميع الملفات",
               "",
               "### التحقّق من سلامة الملفات",
               "```bash",
@@ -138,17 +149,18 @@ jobs:
         if: ${{ inputs.publish_release != false }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ inputs.release_tag || 'v1.0.0' }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'v2.0.0' }}
         run: |
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo "Updating existing release $RELEASE_TAG..."
             gh release edit "$RELEASE_TAG" \
-              --title "قاعدة بيانات بيت القصيد ${RELEASE_TAG}" \
-              --notes-file dist/RELEASE_NOTES.md
+              --title "ديوان العرب (Diwan Al-Arab) ${RELEASE_TAG}" \
+              --notes-file dist/RELEASE_NOTES.md \
+              --latest
           else
             echo "Creating new release $RELEASE_TAG..."
             gh release create "$RELEASE_TAG" \
-              --title "قاعدة بيانات بيت القصيد ${RELEASE_TAG}" \
+              --title "ديوان العرب (Diwan Al-Arab) ${RELEASE_TAG}" \
               --notes-file dist/RELEASE_NOTES.md \
               --latest
           fi

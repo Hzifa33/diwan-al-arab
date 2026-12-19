@@ -1,6 +1,7 @@
--- Bayt Al-Qaseed SQL Cookbook (works directly on `bayt-al-qaseed-plain.db`)
+-- Diwan Al-Arab (ديوان العرب) — SQL Cookbook
+-- Works directly on `diwan-al-arab-plain.db`
 
--- 1. Instant full-body Arabic search across 5.62M verses (diacritic-insensitive)
+-- 1. Instant full-body Arabic search across 5.63M verses (diacritic-insensitive)
 SELECT p.id, pt.name AS poet, e.name AS era, p.title, p.verse_count
 FROM poems_body_fts f
 JOIN poems p  ON p.id = f.rowid
@@ -16,7 +17,7 @@ JOIN eras e ON e.id = pt.era_id
 ORDER BY pt.verse_count DESC
 LIMIT 20;
 
--- 3. Literary eras ranked by volume of poetry
+-- 3. Literary eras ranked chronologically
 SELECT display_order, name, poet_count, poem_count
 FROM eras
 ORDER BY display_order ASC;
@@ -41,14 +42,23 @@ WHERE m.name = 'الكامل'
 ORDER BY p.verse_count DESC
 LIMIT 20;
 
--- 6. Random masterpiece ("بيت اليوم" / Verse of the Day)
+-- 6. Browse the 16 curated literary anthologies (المختارات الأدبية)
+SELECT id, slug, name, poem_count
+FROM collections
+ORDER BY id ASC;
+
+-- 7. Explore top verses mapped to a specific emotion in the 127-emotion Feelings Atlas
+SELECT fl.name AS feeling, pt.name AS poet, p.title, fv.verse_index, fv.rank_score
+FROM feeling_verses fv
+JOIN feelings fl ON fl.id = fv.feeling_id
+JOIN poems p ON p.id = fv.poem_id
+JOIN poets pt ON pt.id = p.poet_id
+WHERE fl.slug = 'haneen'
+ORDER BY fv.rank_score DESC
+LIMIT 10;
+
+-- 8. Random masterpiece ("بيت اليوم" / Verse of the Day)
 SELECT sadr, ajuz, poet_name, era_name, category, tag
 FROM featured_verses
 ORDER BY RANDOM()
 LIMIT 1;
-
--- 7. Explore the 3-level Feelings Atlas tree (7 root emotions -> 127 feelings)
-SELECT id, slug, name, wheel_term, parent_slug
-FROM feelings
-WHERE parent_slug IS NULL OR parent_slug = ''
-ORDER BY id;

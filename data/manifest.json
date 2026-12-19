@@ -1,141 +1,22 @@
 {
-  "release_tag": "v1.0.0",
-  "generated_at_utc": "2026-12-12T01:52:26.191569+00:00",
-  "source_repository": "https://github.com/Hzifa33/bayt-al-qaseed",
-  "dataset_repository": "https://github.com/Hzifa33/bayt-al-qaseed-dataset",
+  "project": "Diwan Al-Arab — ديوان العرب",
+  "release_tag": "v2.0.0",
+  "generated_at_utc": "2026-12-19T22:30:00+00:00",
+  "repository": "https://github.com/Hzifa33/diwan-al-arab",
   "counts": {
-    "verses": 5626336,
-    "poems": 338134,
-    "poets": 17244,
+    "verses": 5633690,
+    "poems": 339733,
+    "poets": 17245,
     "eras": 13,
     "meters": 47,
-    "rhymes": 33,
+    "rhymes": 32,
     "themes": 10,
     "poem_types": 3,
-    "collections": 1,
+    "collections": 16,
+    "collection_poems": 695,
     "feelings": 127,
+    "feeling_verses": 26377,
     "featured_verses": 172
   },
-  "elapsed_seconds": 360.5,
-  "assets": [
-    {
-      "name": "bayt-al-qaseed-compact.db.xz",
-      "size_bytes": 190250224,
-      "size_mb": 181.44,
-      "sha256": "9d5fdbe3c310f7374190e6c2c77949a738d078409740aa0cdcd84c5a68a168c7",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/bayt-al-qaseed-compact.db.xz"
-    },
-    {
-      "name": "bayt-al-qaseed-plain.db.xz",
-      "size_bytes": 198652384,
-      "size_mb": 189.45,
-      "sha256": "f2803a13eefcb9c659529cb42524153de5860f9c11812c1be8219c908f7677e0",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/bayt-al-qaseed-plain.db.xz"
-    },
-    {
-      "name": "corpus-plain-text.txt.zst",
-      "size_bytes": 156034162,
-      "size_mb": 148.81,
-      "sha256": "544dce3be9fee3af75d0c326881a41641d1ae929c5ee77e10d8fc429ee27b08b",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/corpus-plain-text.txt.zst"
-    },
-    {
-      "name": "featured_verses.csv",
-      "size_bytes": 45805,
-      "size_mb": 0.04,
-      "sha256": "00ecf825e8b47026527b5b7877895e48cfd1038f1ed179bb2e64912842e7128a",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/featured_verses.csv"
-    },
-    {
-      "name": "featured_verses.json",
-      "size_bytes": 81319,
-      "size_mb": 0.08,
-      "sha256": "a0fef8502b1b0db9d062bedcff13d594a4eb4dd9957ab4504b6d0154d7d04958",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/featured_verses.json"
-    },
-    {
-      "name": "poems-by-era-json.tar.zst",
-      "size_bytes": 170341988,
-      "size_mb": 162.45,
-      "sha256": "8f204b3d991b5ab585a777662b8c10ddfed730b572866ec85a61497c0f369a28",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/poems-by-era-json.tar.zst"
-    },
-    {
-      "name": "poems.csv.zst",
-      "size_bytes": 160706394,
-      "size_mb": 153.26,
-      "sha256": "c0e2b7c818a156f28dea78138b4d81225e969bc77e5ae1c446da00551c047866",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/poems.csv.zst"
-    },
-    {
-      "name": "poems.jsonl.zst",
-      "size_bytes": 174977889,
-      "size_mb": 166.87,
-      "sha256": "8f87ece9d55cd2c1800fb82347737685b44af39844067f903e265a95ccec4e23",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/poems.jsonl.zst"
-    },
-    {
-      "name": "poems.parquet",
-      "size_bytes": 170327772,
-      "size_mb": 162.44,
-      "sha256": "6d669d9af6406cda41204dc8fddae857c06075dfc110e773840febbc91e405c9",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/poems.parquet"
-    },
-    {
-      "name": "poets.csv.gz",
-      "size_bytes": 7587258,
-      "size_mb": 7.24,
-      "sha256": "9e51bc1ab679a9866b0cfb88a4ecac50e7813e9dc2c8aa744482918c0f53171f",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/poets.csv.gz"
-    },
-    {
-      "name": "poets.json.gz",
-      "size_bytes": 7874701,
-      "size_mb": 7.51,
-      "sha256": "2c0291c4a9607b3404b37d82f028d31da3dcedb83f2e191aec90456754f1301a",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/poets.json.gz"
-    },
-    {
-      "name": "poets.jsonl.gz",
-      "size_bytes": 7872532,
-      "size_mb": 7.51,
-      "sha256": "bc3d642eb692f8fd301e21a8943b089363caa0519ad73ab435941d6375080fd9",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/poets.jsonl.gz"
-    },
-    {
-      "name": "poets.parquet",
-      "size_bytes": 6820914,
-      "size_mb": 6.5,
-      "sha256": "a1ba48ce847f78cd03c3a028980d22d95b7f3552b35e034962feb50900b3e41e",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/poets.parquet"
-    },
-    {
-      "name": "taxonomies.json",
-      "size_bytes": 34919,
-      "size_mb": 0.03,
-      "sha256": "07efde6e3502e1c3200fcc7ba87bc436d530b4814ecaf59a85490dc3562cb6ca",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/taxonomies.json"
-    },
-    {
-      "name": "verses.csv.zst",
-      "size_bytes": 168805153,
-      "size_mb": 160.99,
-      "sha256": "21ff1f7bf63786cd356c0e860a127d694a438ce859083c22ed64c9ae8b014951",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/verses.csv.zst"
-    },
-    {
-      "name": "verses.jsonl.zst",
-      "size_bytes": 183472908,
-      "size_mb": 174.97,
-      "sha256": "29fde966e20f7249629ed7aabb86d80483888fcfbf0503eb033446a3aeb05711",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/verses.jsonl.zst"
-    },
-    {
-      "name": "verses.parquet",
-      "size_bytes": 173213418,
-      "size_mb": 165.19,
-      "sha256": "ec39631f33490b30532ad2c3d18c52b44179145dac4e1965b5fcf4bad183c891",
-      "download_url": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/releases/download/v1.0.0/verses.parquet"
-    }
-  ]
+  "assets": []
 }

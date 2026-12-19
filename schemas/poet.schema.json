@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Hzifa33/bayt-al-qaseed-dataset/blob/main/schemas/poet.schema.json",
-  "title": "Bayt Al-Qaseed Poet Record",
+  "$id": "https://github.com/Hzifa33/diwan-al-arab/blob/main/schemas/poet.schema.json",
+  "title": "Diwan Al-Arab Poet Record",
   "type": "object",
   "required": [
     "id",

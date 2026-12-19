@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# One-command PostgreSQL importer for Bayt Al-Qaseed Dataset
-# Usage: ./scripts/import_postgres.sh "postgresql://user:pass@localhost:5432/bayt_al_qaseed" ./downloads
+# One-command PostgreSQL importer for Diwan Al-Arab (ديوان العرب)
+# Usage: ./scripts/import_postgres.sh "postgresql://user:pass@localhost:5432/diwan_al_arab" ./downloads
 set -euo pipefail
 
 DB_URL="${1:?Usage: $0 <DATABASE_URL> [DOWNLOAD_DIR]}"
@@ -11,7 +11,7 @@ ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 echo "==> Applying PostgreSQL schema..."
 psql "$DB_URL" -v ON_ERROR_STOP=1 -f "$ROOT_DIR/schemas/postgresql.sql"
 
-echo "==> Importing taxonomies from data/taxonomies/*.json..."
+echo "==> Importing taxonomies & anthologies from data/taxonomies/*.json..."
 python3 - "$DB_URL" "$ROOT_DIR/data/taxonomies" <<'PY'
 import json, subprocess, sys
 from pathlib import Path
@@ -56,10 +56,16 @@ echo "==> Streaming poems.csv.zst..."
 zstd -dc "$DATA_DIR/poems.csv.zst" | psql "$DB_URL" -v ON_ERROR_STOP=1 -c \
   "\COPY poems (id, slug, title, poet_id, poet_name, era_id, era_name, meter_id, meter_name, theme_id, theme_name, rhyme_id, rhyme_letter, poem_type_name, verse_count, has_diacritics, is_free_verse, body) FROM STDIN WITH (FORMAT csv, HEADER true)"
 
+if [ -f "$DATA_DIR/feeling_verses.csv.gz" ]; then
+  echo "==> Streaming feeling_verses.csv.gz..."
+  gzip -dc "$DATA_DIR/feeling_verses.csv.gz" | psql "$DB_URL" -v ON_ERROR_STOP=1 -c \
+    "\COPY feeling_verses (feeling_id, feeling_slug, feeling_name, poem_id, poet_id, poet_name, era_name, verse_index, rank_score, sadr, ajuz) FROM STDIN WITH (FORMAT csv, HEADER true)"
+fi
+
 echo "==> Importing featured_verses.csv..."
 psql "$DB_URL" -v ON_ERROR_STOP=1 -c \
   "\COPY featured_verses FROM '$DATA_DIR/featured_verses.csv' WITH (FORMAT csv, HEADER true)"
 
 echo "==> Done! Running ANALYZE..."
 psql "$DB_URL" -c "ANALYZE;"
-echo "✓ Bayt Al-Qaseed imported successfully into PostgreSQL."
+echo "✓ Diwan Al-Arab imported successfully into PostgreSQL."

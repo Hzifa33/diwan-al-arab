@@ -84,6 +84,13 @@ export interface Rhyme {
   poem_count: number;
 }
 
+export interface Collection {
+  id: number;
+  slug: string;
+  name: string;
+  poem_count: number;
+}
+
 export interface Feeling {
   id: number;
   slug: string;
@@ -91,6 +98,20 @@ export interface Feeling {
   wheel_term: string | null;
   parent_slug: string | null;
   verse_count: number;
+}
+
+export interface FeelingVerse {
+  feeling_id: number;
+  feeling_slug: string;
+  feeling_name: string;
+  poem_id: number;
+  poet_id: number;
+  poet_name: string;
+  era_name: string;
+  verse_index: number;
+  rank_score: number;
+  sadr: string;
+  ajuz: string;
 }
 
 export interface FeaturedVerse {
@@ -117,10 +138,10 @@ export interface ReleaseAsset {
 }
 
 export interface DatasetManifest {
+  project: string;
   release_tag: string;
   generated_at_utc: string;
-  source_repository: string;
-  dataset_repository: string;
+  repository: string;
   counts: {
     verses: number;
     poems: number;
@@ -131,13 +152,17 @@ export interface DatasetManifest {
     themes: number;
     poem_types: number;
     collections: number;
+    collection_poems: number;
     feelings: number;
+    feeling_verses: number;
     featured_verses: number;
   };
   assets: ReleaseAsset[];
 }
 
+export declare function stripDiacritics(text: string): string;
 export declare function normalizeArabic(text: string): string;
+export declare function packArabic(text: string): Uint8Array;
 export declare function unpackArabic(data: Uint8Array, offset?: number, length?: number): string;
 export declare function decodeBio(blob: Uint8Array | null | undefined): string;
 export declare function parseVerses(body: string): Verse[];

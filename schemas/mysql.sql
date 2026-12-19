@@ -1,9 +1,9 @@
--- Bayt Al-Qaseed Production MySQL 8.0+ Schema (utf8mb4)
+-- Diwan Al-Arab (ديوان العرب) — Production MySQL 8.0+ Schema (utf8mb4)
 
-CREATE DATABASE IF NOT EXISTS bayt_al_qaseed
+CREATE DATABASE IF NOT EXISTS diwan_al_arab
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
-USE bayt_al_qaseed;
+USE diwan_al_arab;
 
 CREATE TABLE eras (
     id SMALLINT UNSIGNED PRIMARY KEY,
@@ -33,6 +33,29 @@ CREATE TABLE rhymes (
     name VARCHAR(64) NOT NULL UNIQUE,
     letter VARCHAR(32) NOT NULL,
     poem_count INT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE poem_types (
+    id SMALLINT UNSIGNED PRIMARY KEY,
+    slug VARCHAR(64) NOT NULL UNIQUE,
+    name VARCHAR(128) NOT NULL UNIQUE,
+    poem_count INT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE collections (
+    id SMALLINT UNSIGNED PRIMARY KEY,
+    slug VARCHAR(64) NOT NULL UNIQUE,
+    name VARCHAR(128) NOT NULL UNIQUE,
+    poem_count INT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE feelings (
+    id SMALLINT UNSIGNED PRIMARY KEY,
+    slug VARCHAR(64) NOT NULL UNIQUE,
+    name VARCHAR(128) NOT NULL,
+    wheel_term VARCHAR(128) NULL,
+    parent_slug VARCHAR(64) NULL,
+    verse_count INT UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE poets (
@@ -76,6 +99,28 @@ CREATE TABLE poems (
     KEY idx_poems_era_meter (era_id, meter_id),
     KEY idx_poems_theme (theme_id),
     FULLTEXT KEY ft_poems_text (title, body)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE collection_poems (
+    collection_id SMALLINT UNSIGNED NOT NULL,
+    poem_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (collection_id, poem_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE feeling_verses (
+    feeling_id SMALLINT UNSIGNED NOT NULL,
+    feeling_slug VARCHAR(64) NOT NULL DEFAULT '',
+    feeling_name VARCHAR(128) NOT NULL DEFAULT '',
+    poem_id INT UNSIGNED NOT NULL,
+    poet_id INT UNSIGNED NOT NULL DEFAULT 0,
+    poet_name VARCHAR(255) NOT NULL DEFAULT '',
+    era_name VARCHAR(128) NOT NULL DEFAULT '',
+    verse_index INT UNSIGNED NOT NULL,
+    rank_score INT NOT NULL DEFAULT 0,
+    sadr VARCHAR(512) NOT NULL DEFAULT '',
+    ajuz VARCHAR(512) NOT NULL DEFAULT '',
+    PRIMARY KEY (feeling_id, poem_id),
+    KEY idx_feeling_verses_rank (feeling_id, rank_score DESC)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE featured_verses (

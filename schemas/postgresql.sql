@@ -1,4 +1,4 @@
--- Bayt Al-Qaseed Production PostgreSQL 15+ Schema
+-- Diwan Al-Arab (ديوان العرب) — Production PostgreSQL 15+ Schema
 -- Compatible with `./scripts/import_postgres.sh`
 
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
@@ -93,6 +93,27 @@ CREATE TABLE IF NOT EXISTS poems (
     body TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS collection_poems (
+    collection_id SMALLINT NOT NULL REFERENCES collections(id),
+    poem_id INTEGER NOT NULL REFERENCES poems(id),
+    PRIMARY KEY (collection_id, poem_id)
+);
+
+CREATE TABLE IF NOT EXISTS feeling_verses (
+    feeling_id SMALLINT NOT NULL REFERENCES feelings(id),
+    feeling_slug TEXT NOT NULL DEFAULT '',
+    feeling_name TEXT NOT NULL DEFAULT '',
+    poem_id INTEGER NOT NULL REFERENCES poems(id),
+    poet_id INTEGER NOT NULL DEFAULT 0,
+    poet_name TEXT NOT NULL DEFAULT '',
+    era_name TEXT NOT NULL DEFAULT '',
+    verse_index INTEGER NOT NULL,
+    rank_score INTEGER NOT NULL DEFAULT 0,
+    sadr TEXT NOT NULL DEFAULT '',
+    ajuz TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY (feeling_id, poem_id)
+);
+
 CREATE TABLE IF NOT EXISTS featured_verses (
     id INTEGER PRIMARY KEY,
     poem_id INTEGER NOT NULL REFERENCES poems(id),
@@ -115,5 +136,6 @@ CREATE INDEX IF NOT EXISTS idx_poems_poet ON poems(poet_id);
 CREATE INDEX IF NOT EXISTS idx_poems_era_meter ON poems(era_id, meter_id);
 CREATE INDEX IF NOT EXISTS idx_poems_theme ON poems(theme_id);
 CREATE INDEX IF NOT EXISTS idx_poems_rhyme ON poems(rhyme_id);
+CREATE INDEX IF NOT EXISTS idx_feeling_verses_rank ON feeling_verses(feeling_id, rank_score DESC);
 CREATE INDEX IF NOT EXISTS idx_poems_title_trgm ON poems USING GIN (title gin_trgm_ops);
 CREATE INDEX IF NOT EXISTS idx_poems_body_fts ON poems USING GIN (to_tsvector('arabic', title || ' ' || body));

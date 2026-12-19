@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Diwan Al-Arab — ديوان العرب: Open Arabic Poetry Corpus"
+message: "If you use Diwan Al-Arab in academic research, NLP models, or software projects, please cite it using the metadata below."
+type: dataset
+authors:
+  - alias: "Hzifa33"
+    name: "Hzifa33"
+    website: "https://hzifa33.com"
+repository-code: "https://github.com/Hzifa33/diwan-al-arab"
+url: "https://github.com/Hzifa33/diwan-al-arab"
+license: MIT
+version: "2.0.0"
+date-released: "2026-12-19"
+keywords:
+  - arabic-poetry
+  - arabic-nlp
+  - arabic-corpus
+  - classical-arabic
+  - prosody
+  - arud
+  - sqlite
+  - parquet
+  - jsonl
+  - llm-dataset
+abstract: >-
+  Diwan Al-Arab (ديوان العرب) is the largest open-source Arabic poetry corpus
+  and developer library, encompassing 5,633,690 verses, 339,733 poems, and
+  17,245 poets across 13 literary eras, 47 prosodic meters, 32 rhymes,
+  10 themes, 16 literary anthologies, and a 127-emotion atlas, published in
+  SQLite (UTF-8 + FTS5 & Compact), Apache Parquet, JSONL, JSON, CSV, and plain text.

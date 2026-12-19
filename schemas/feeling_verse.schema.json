@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Hzifa33/diwan-al-arab/blob/main/schemas/feeling_verse.schema.json",
+  "title": "Diwan Al-Arab Feeling-Verse Record",
+  "type": "object",
+  "required": [
+    "feeling_id",
+    "feeling_slug",
+    "feeling_name",
+    "poem_id",
+    "poet_id",
+    "poet_name",
+    "era_name",
+    "verse_index",
+    "rank_score",
+    "sadr",
+    "ajuz"
+  ],
+  "properties": {
+    "feeling_id": { "type": "integer", "minimum": 1 },
+    "feeling_slug": { "type": "string" },
+    "feeling_name": { "type": "string" },
+    "poem_id": { "type": "integer", "minimum": 1 },
+    "poet_id": { "type": "integer", "minimum": 1 },
+    "poet_name": { "type": "string" },
+    "era_name": { "type": "string" },
+    "verse_index": { "type": "integer", "minimum": 0 },
+    "rank_score": { "type": "integer" },
+    "sadr": { "type": "string" },
+    "ajuz": { "type": "string" }
+  }
+}

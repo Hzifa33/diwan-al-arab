@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
 """
-Automated QA verifier for Bayt Al-Qaseed multi-format release exports.
+Automated QA verifier for Diwan Al-Arab (ديوان العرب) multi-format release exports.
 Runs inside GitHub Actions before publishing to GitHub Releases.
 """
 
 from __future__ import annotations
 
 import argparse
-import csv
 import gzip
 import hashlib
 import io
 import json
-import lzma
 import sqlite3
 import subprocess
-import sys
 import tarfile
 import tempfile
 from pathlib import Path
@@ -41,14 +38,19 @@ def verify(dist_dir: Path, repo_root: Path) -> None:
     expected_poems = counts["poems"]
     expected_poets = counts["poets"]
     expected_verses = counts["verses"]
-    assert expected_poems > 300_000, f"Unexpected poem count: {expected_poems}"
+    assert expected_poems > 330_000, f"Unexpected poem count: {expected_poems}"
     assert expected_poets > 17_000, f"Unexpected poet count: {expected_poets}"
     assert expected_verses > 5_500_000, f"Unexpected verse count: {expected_verses}"
     print(f"[QA] Manifest counts: {expected_poems:,} poems | {expected_verses:,} verses | {expected_poets:,} poets")
 
-    # 1. Verify SHA256SUMS.txt
+    # 1. Verify SHA256SUMS.txt & Croissant metadata
+    croissant_path = dist_dir / "croissant.json"
+    assert croissant_path.exists(), "Missing croissant.json"
+    croissant = json.loads(croissant_path.read_text(encoding="utf-8"))
+    assert croissant["@type"] == "sc:Dataset"
+
     sums = (dist_dir / "SHA256SUMS.txt").read_text(encoding="utf-8").strip().splitlines()
-    assert len(sums) >= 10, f"Expected >= 10 checksummed assets, got {len(sums)}"
+    assert len(sums) >= 15, f"Expected >= 15 checksummed assets, got {len(sums)}"
     for line in sums:
         digest, fname = line.split("  ", 1)
         fp = dist_dir / fname
@@ -67,9 +69,12 @@ def verify(dist_dir: Path, repo_root: Path) -> None:
     first_poem = poems_pq.read_row_group(0, columns=["title", "poet_name", "body"]).to_pylist()[0]
     assert "\x7f" not in first_poem["body"], "Raw arabic1b escape leaked into Parquet!"
     assert any("\u0600" <= c <= "\u06FF" for c in first_poem["body"]), "Missing Arabic text in Parquet!"
+    if counts.get("feeling_verses", 0) > 0:
+        fv_pq = pq.ParquetFile(dist_dir / "feeling_verses.parquet")
+        assert fv_pq.metadata.num_rows == counts["feeling_verses"]
     print("[QA] Verified Parquet row counts & UTF-8 integrity.")
 
-    # 3. Verify JSONL streams (spot-check line counts + structure)
+    # 3. Verify JSONL streams
     dctx = zstd.ZstdDecompressor()
     with open(dist_dir / "poems.jsonl.zst", "rb") as f:
         with dctx.stream_reader(f) as reader:
@@ -89,18 +94,22 @@ def verify(dist_dir: Path, repo_root: Path) -> None:
     assert n_poets == expected_poets, f"poets.jsonl.gz count {n_poets} != {expected_poets}"
     print(f"[QA] Verified poets.jsonl.gz ({n_poets:,} lines).")
 
-    # 4. Verify era-partitioned JSON tar.zst
+    # 4. Verify era-partitioned JSON tar.zst & collections.json
     with open(dist_dir / "poems-by-era-json.tar.zst", "rb") as f:
         with dctx.stream_reader(f) as reader:
             with tarfile.open(fileobj=reader, mode="r|") as tar:
                 members = [m.name for m in tar if m.name.endswith(".json")]
     assert len(members) == counts["eras"], f"Expected {counts['eras']} era JSONs, got {len(members)}"
-    print(f"[QA] Verified poems-by-era-json.tar.zst ({len(members)} era files).")
+    cols = json.loads((dist_dir / "collections.json").read_text(encoding="utf-8"))
+    assert len(cols) == counts["collections"]
+    print(f"[QA] Verified poems-by-era-json.tar.zst ({len(members)} era files) & collections.json ({len(cols)} anthologies).")
 
     # 5. Verify Plain-Text SQLite DB (decompress + schema + FTS5 search)
-    plain_xz = dist_dir / "bayt-al-qaseed-plain.db.xz"
-    assert plain_xz.exists(), "Missing bayt-al-qaseed-plain.db.xz"
-    with tempfile.TemporaryDirectory(prefix="bayt_qa_") as tmp:
+    plain_xz = dist_dir / "diwan-al-arab-plain.db.xz"
+    compact_xz = dist_dir / "diwan-al-arab-compact.db.xz"
+    assert plain_xz.exists(), "Missing diwan-al-arab-plain.db.xz"
+    assert compact_xz.exists(), "Missing diwan-al-arab-compact.db.xz"
+    with tempfile.TemporaryDirectory(prefix="diwan_qa_") as tmp:
         db_path = Path(tmp) / "plain.db"
         with open(db_path, "wb") as fout:
             subprocess.run(["xz", "-dc", "-T0", str(plain_xz)], stdout=fout, check=True)
@@ -108,6 +117,7 @@ def verify(dist_dir: Path, repo_root: Path) -> None:
         assert con.execute("PRAGMA quick_check").fetchone()[0] == "ok"
         assert con.execute("SELECT COUNT(*) FROM poems").fetchone()[0] == expected_poems
         assert con.execute("SELECT COUNT(*) FROM poets").fetchone()[0] == expected_poets
+        assert con.execute("SELECT COUNT(*) FROM collections").fetchone()[0] == counts["collections"]
         hits = con.execute(
             "SELECT p.title, pt.name FROM poems_body_fts f "
             "JOIN poems p ON p.id = f.rowid JOIN poets pt ON pt.id = p.poet_id "
@@ -117,10 +127,20 @@ def verify(dist_dir: Path, repo_root: Path) -> None:
         body_sample = con.execute("SELECT body FROM poems LIMIT 1").fetchone()[0]
         assert any("\u0600" <= c <= "\u06FF" for c in body_sample)
         con.close()
-    print(f"[QA] Verified bayt-al-qaseed-plain.db.xz (FTS5 sample hits: {len(hits)}).")
+    print(f"[QA] Verified diwan-al-arab-plain.db.xz (FTS5 sample hits: {len(hits)}).")
 
     # 6. Verify in-repo lightweight taxonomies & samples
-    for fn in ["eras.json", "meters.json", "themes.json", "rhymes.json", "feelings.json", "featured_verses.json", "stats.json"]:
+    for fn in [
+        "eras.json",
+        "meters.json",
+        "themes.json",
+        "rhymes.json",
+        "collections.json",
+        "collection_poems.json",
+        "feelings.json",
+        "featured_verses.json",
+        "stats.json",
+    ]:
         p = repo_root / "data" / "taxonomies" / fn
         assert p.exists() and p.stat().st_size > 10, f"Missing taxonomy {fn}"
     for fn in ["poems_sample.json", "poems_sample.jsonl", "poems_sample.csv", "poems_sample.parquet", "poets_sample.json"]:
@@ -130,7 +150,7 @@ def verify(dist_dir: Path, repo_root: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Verify Bayt Al-Qaseed dataset exports")
+    parser = argparse.ArgumentParser(description="Verify Diwan Al-Arab dataset exports")
     parser.add_argument("--dist", type=Path, default=Path("dist"))
     parser.add_argument("--repo-root", type=Path, default=Path("."))
     args = parser.parse_args()

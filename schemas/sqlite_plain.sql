@@ -1,4 +1,4 @@
--- Bayt Al-Qaseed Developer Plain-Text SQLite Schema (UTF-8 + FTS5)
+-- Diwan Al-Arab (ديوان العرب) — Plain-Text UTF-8 SQLite Schema + FTS5
 -- Zero custom codecs required: `poems.body` and `poets.bio` are standard UTF-8 text.
 
 CREATE TABLE eras (
@@ -93,6 +93,14 @@ CREATE TABLE collection_poems (
     PRIMARY KEY (collection_id, poem_id)
 ) WITHOUT ROWID;
 
+CREATE TABLE feeling_verses (
+    feeling_id INTEGER NOT NULL REFERENCES feelings(id),
+    poem_id INTEGER NOT NULL REFERENCES poems(id),
+    verse_index INTEGER NOT NULL,
+    rank_score INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (feeling_id, poem_id)
+) WITHOUT ROWID;
+
 CREATE TABLE featured_verses (
     id INTEGER PRIMARY KEY,
     poem_id INTEGER NOT NULL REFERENCES poems(id),
@@ -113,14 +121,15 @@ CREATE TABLE metadata (
     value TEXT NOT NULL
 );
 
--- Relational & Sorting Indexes
+-- Relational & Covering Sort Indexes
 CREATE INDEX idx_poets_era ON poets(era_id, poem_count DESC, name_norm ASC);
 CREATE INDEX idx_poets_sort ON poets(poem_count DESC, name_norm ASC);
-CREATE INDEX idx_poems_poet ON poems(poet_id);
-CREATE INDEX idx_poems_era ON poems(era_id);
-CREATE INDEX idx_poems_meter ON poems(meter_id);
-CREATE INDEX idx_poems_rhyme ON poems(rhyme_id);
+CREATE INDEX idx_poems_poet ON poems(poet_id, verse_count DESC);
+CREATE INDEX idx_poems_era ON poems(era_id, is_free_verse ASC, has_diacritics DESC, verse_count DESC);
+CREATE INDEX idx_poems_meter ON poems(meter_id, is_free_verse ASC, has_diacritics DESC, verse_count DESC);
+CREATE INDEX idx_poems_rhyme ON poems(rhyme_id, is_free_verse ASC, has_diacritics DESC, verse_count DESC);
 CREATE INDEX idx_poems_theme ON poems(theme_id, is_free_verse ASC, has_diacritics DESC, verse_count DESC);
+CREATE INDEX idx_feeling_verses_rank ON feeling_verses(feeling_id, rank_score DESC);
 
 -- Full-Text Search (FTS5)
 CREATE VIRTUAL TABLE poems_title_fts USING fts5(

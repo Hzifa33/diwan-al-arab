@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Hzifa33/diwan-al-arab/blob/main/schemas/verse.schema.json",
+  "title": "Diwan Al-Arab Verse Record",
+  "type": "object",
+  "required": ["poem_id", "poet_id", "era_id", "meter_id", "verse_index", "sadr", "ajuz"],
+  "properties": {
+    "poem_id": { "type": "integer", "minimum": 1 },
+    "poet_id": { "type": "integer", "minimum": 1 },
+    "era_id": { "type": "integer", "minimum": 1 },
+    "meter_id": { "type": "integer", "minimum": 1 },
+    "verse_index": { "type": "integer", "minimum": 0 },
+    "sadr": { "type": "string", "description": "First hemistich (صدر البيت)" },
+    "ajuz": { "type": "string", "description": "Second hemistich (عجز البيت)" }
+  }
+}

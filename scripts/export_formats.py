@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """
-Bayt Al-Qaseed Multi-Format Dataset Export Pipeline.
+Diwan Al-Arab (ديوان العرب) — Multi-Format Open Arabic Poetry Export Pipeline.
 
-Streams directly from the official compact SQLite corpus (`bayt_qafiyah_merged.db.xz`
-or `.db.gz` or `.db`) and produces developer-ready editions in all major formats
-with bounded memory usage (< 1.5 GB RAM) and full SHA-256 verification:
+Streams directly from the compact Arabic poetry SQLite corpus (`.db.xz`, `.db.gz`, or `.db`)
+and produces developer-ready editions in all major open formats with bounded memory usage
+(< 1.5 GB RAM) and full SHA-256 verification:
 
-  1. SQLite Plain-Text Edition (`bayt-al-qaseed-plain.db.xz`) — Standard UTF-8 body & bio + FTS5
-  2. SQLite Compact Mobile Edition (`bayt-al-qaseed-compact.db.xz`) — Lossless arabic1b raw blocks
-  3. NDJSON / JSONL (`poems.jsonl.zst`, `poets.jsonl.gz`, `verses.jsonl.zst`)
-  4. Standard JSON by Literary Era (`poems-by-era-json.tar.zst`, `poets.json.gz`, `taxonomies.json`, `featured_verses.json`)
-  5. Apache Parquet (`poems.parquet`, `poets.parquet`, `verses.parquet`) — Zstd columnar
-  6. RFC-4180 CSV (`poems.csv.zst`, `poets.csv.gz`, `verses.csv.zst`, `featured_verses.csv`)
+  1. SQLite Plain-Text Edition (`diwan-al-arab-plain.db.xz`) — Standard UTF-8 body & bio + FTS5
+  2. SQLite Compact Edition (`diwan-al-arab-compact.db.xz`) — Lossless arabic1b raw blocks
+  3. NDJSON / JSONL (`poems.jsonl.zst`, `poets.jsonl.gz`, `verses.jsonl.zst`, `feeling_verses.jsonl.gz`)
+  4. Standard JSON by Literary Era (`poems-by-era-json.tar.zst`, `poets.json.gz`, `taxonomies.json`, `collections.json`, `featured_verses.json`)
+  5. Apache Parquet (`poems.parquet`, `poets.parquet`, `verses.parquet`, `feeling_verses.parquet`) — Zstd columnar
+  6. RFC-4180 CSV (`poems.csv.zst`, `poets.csv.gz`, `verses.csv.zst`, `feeling_verses.csv.gz`, `featured_verses.csv`)
   7. LLM / NLP Plain-Text Corpus (`corpus-plain-text.txt.zst`)
   8. Lightweight In-Repo Taxonomies (`data/taxonomies/*.json`) & Samples (`samples/*`)
-  9. Machine-Readable Manifest (`manifest.json`) & `SHA256SUMS.txt`
+  9. Machine-Readable Manifest (`manifest.json`), Croissant Metadata (`croissant.json`) & `SHA256SUMS.txt`
 """
 
 from __future__ import annotations
@@ -27,18 +27,16 @@ import hashlib
 import io
 import json
 import lzma
-import os
 import re
 import shutil
 import sqlite3
 import subprocess
-import sys
 import tarfile
 import tempfile
 import time
 import zlib
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 try:
     import pyarrow as pa
@@ -53,7 +51,7 @@ except ImportError:
     zstd = None  # type: ignore
 
 
-# ── Lossless 1-byte Arabic Codec (matches Bayt Al-Qaseed ArabicCodec) ─────────
+# ── Lossless 1-byte Arabic Codec (`arabic1b`) ─────────────────────────────────
 
 _UNPACK_MAP = [
     chr(i) if i < 0x7F else (chr(0x0600 + (i & 0x7F)) if i >= 0x80 else "")
@@ -104,11 +102,11 @@ def decode_block(blob: bytes, is_raw: bool) -> bytes:
     return blob
 
 
-def decode_bio(bio_z: bytes | None) -> str:
+def decode_bio(bio_z: bytes | None, bio_is_raw: bool = False) -> str:
     if not bio_z:
         return ""
     raw = bytes(bio_z)
-    if is_zlib_blob(raw):
+    if not bio_is_raw and is_zlib_blob(raw):
         try:
             return unpack_arabic(zlib.decompress(raw))
         except zlib.error:
@@ -116,7 +114,7 @@ def decode_bio(bio_z: bytes | None) -> str:
     return unpack_arabic(raw)
 
 
-# ── Arabic Normalization (matches Bayt Al-Qaseed ArabicNormalizer 100%) ───────
+# ── Arabic Normalization (100% compatible with FTS5 index) ────────────────────
 
 _DIACRITICS_RE = re.compile(
     r"[\u0610-\u061A\u061C\u064B-\u065F\u0670\u06D6-\u06ED\u0640"
@@ -193,7 +191,6 @@ class ZstdTextWriter:
             self._stream = self._cctx.stream_writer(self._fh, closefd=False)
             self._text = io.TextIOWrapper(self._stream, encoding="utf-8", newline="")
             return self._text
-        # Fallback to zstd CLI
         self._proc = subprocess.Popen(
             ["zstd", f"-{self.level}", "-T0", "-q", "-f", "-o", str(self.path)],
             stdin=subprocess.PIPE,
@@ -245,7 +242,7 @@ def compress_xz(src: Path, dst: Path, preset: int = 6) -> None:
 
 def decompress_source(src: Path, dst: Path) -> None:
     suffix = src.suffix.lower()
-    if suffix == ".db" or suffix == ".sqlite":
+    if suffix in {".db", ".sqlite"}:
         shutil.copyfile(src, dst)
     elif suffix == ".xz":
         if shutil.which("xz"):
@@ -264,12 +261,76 @@ def decompress_source(src: Path, dst: Path) -> None:
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
-        while True:
-            chunk = f.read(4 * 1024 * 1024)
-            if not chunk:
-                break
+        while chunk := f.read(4 * 1024 * 1024):
             h.update(chunk)
     return h.hexdigest()
+
+
+def build_croissant_metadata(manifest: dict[str, Any], repo_slug: str, release_tag: str) -> dict[str, Any]:
+    """Builds MLCommons Croissant 1.0 JSON-LD dataset metadata for research & ML platforms."""
+    repo_url = f"https://github.com/{repo_slug}"
+    counts = manifest["counts"]
+    distribution: list[dict[str, Any]] = []
+    mime_map = {
+        ".parquet": "application/vnd.apache.parquet",
+        ".zst": "application/zstd",
+        ".gz": "application/gzip",
+        ".xz": "application/x-xz",
+        ".json": "application/json",
+        ".csv": "text/csv",
+    }
+    for asset in manifest["assets"]:
+        ext = Path(asset["name"]).suffix.lower()
+        distribution.append(
+            {
+                "@type": "cr:FileObject",
+                "@id": asset["name"],
+                "name": asset["name"],
+                "contentUrl": asset["download_url"],
+                "contentSize": f"{asset['size_bytes']} B",
+                "encodingFormat": mime_map.get(ext, "application/octet-stream"),
+                "sha256": asset["sha256"],
+            }
+        )
+    return {
+        "@context": {
+            "@language": "ar",
+            "@vocab": "https://schema.org/",
+            "cr": "http://mlcommons.org/croissant/",
+            "sc": "https://schema.org/",
+        },
+        "@type": "sc:Dataset",
+        "name": "Diwan Al-Arab — ديوان العرب (Open Arabic Poetry Corpus)",
+        "alternateName": ["Diwan Al-Arab", "ديوان العرب", "Open Arabic Poetry Dataset"],
+        "description": (
+            f"The largest open-source Arabic poetry corpus: {counts['verses']:,} verses, "
+            f"{counts['poems']:,} poems, and {counts['poets']:,} poets across {counts['eras']} literary eras, "
+            f"{counts['meters']} prosodic meters, {counts['rhymes']} rhymes, {counts['themes']} themes, "
+            f"{counts['collections']} literary anthologies, and a {counts['feelings']}-emotion atlas."
+        ),
+        "version": release_tag,
+        "license": "https://opensource.org/licenses/MIT",
+        "url": repo_url,
+        "inLanguage": ["ar"],
+        "keywords": [
+            "Arabic Poetry",
+            "Arabic NLP",
+            "Arabic Corpus",
+            "Classical Arabic",
+            "Arabic Prosody",
+            "Arud",
+            "Diwan Al-Arab",
+            "ديوان العرب",
+            "الشعر العربي",
+        ],
+        "creator": {
+            "@type": "sc:Person",
+            "name": "Hzifa33",
+            "url": "https://hzifa33.com",
+        },
+        "datePublished": manifest["generated_at_utc"][:10],
+        "distribution": distribution,
+    }
 
 
 # ── Main Export Engine ────────────────────────────────────────────────────────
@@ -291,7 +352,7 @@ def export_all(
     tax_dir.mkdir(parents=True, exist_ok=True)
     samples_dir.mkdir(parents=True, exist_ok=True)
 
-    with tempfile.TemporaryDirectory(prefix="bayt_export_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="diwan_export_") as tmp:
         tmp_dir = Path(tmp)
         src_db_path = tmp_dir / "source.db"
 
@@ -303,25 +364,42 @@ def export_all(
             flush=True,
         )
 
-        # Mirror compact XZ edition into dist/
-        compact_dst = dist_dir / "bayt-al-qaseed-compact.db.xz"
-        if input_path.suffix.lower() == ".xz":
-            shutil.copyfile(input_path, compact_dst)
-        else:
-            compress_xz(src_db_path, compact_dst, preset=6)
+        # Clean standalone metadata inside compact DB before compressing as diwan-al-arab-compact.db.xz
+        compact_work_db = tmp_dir / "diwan_compact.db"
+        shutil.copyfile(src_db_path, compact_work_db)
+        ccon = sqlite3.connect(str(compact_work_db))
+        ccon.executemany(
+            "INSERT OR REPLACE INTO metadata(key, value) VALUES (?,?)",
+            [
+                ("project", "diwan-al-arab"),
+                ("edition", "diwan_al_arab_compact_arabic1b"),
+                ("release_tag", release_tag),
+                ("dataset_repository", f"https://github.com/{repo_slug}"),
+                ("format", "diwan_al_arab_compact_v2"),
+            ],
+        )
+        ccon.commit()
+        ccon.close()
+
+        compact_dst = dist_dir / "diwan-al-arab-compact.db.xz"
+        compress_xz(compact_work_db, compact_dst, preset=6)
+        compact_work_db.unlink(missing_ok=True)
 
         con = sqlite3.connect(f"file:{src_db_path}?mode=ro", uri=True)
         con.row_factory = sqlite3.Row
 
-        # Read metadata flags
+        tables_present = {
+            r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+        }
         meta = {
             r["key"]: r["value"]
             for r in con.execute("SELECT key, value FROM metadata").fetchall()
         }
         blocks_are_raw = meta.get("content_blocks_codec") == "raw"
+        bio_is_raw = meta.get("bio_codec") == "raw"
 
         # ── Step 2: Load & Export Taxonomies ──────────────────────────────────
-        print("[2/8] Exporting taxonomies & featured verses...", flush=True)
+        print("[2/8] Exporting taxonomies, anthologies, feelings & featured verses...", flush=True)
         eras = [
             dict(r)
             for r in con.execute(
@@ -381,11 +459,22 @@ def export_all(
             )
         ]
 
+        feeling_verses_raw: list[tuple[int, int, int, int]] = []
+        feeling_links_by_poem: dict[int, list[tuple[int, int, int]]] = {}
+        if "feeling_verses" in tables_present:
+            for fid, pid, vidx, rscore in con.execute(
+                "SELECT feeling_id, poem_id, verse_index, rank_score "
+                "FROM feeling_verses ORDER BY feeling_id ASC, rank_score DESC, poem_id ASC"
+            ):
+                feeling_verses_raw.append((int(fid), int(pid), int(vidx), int(rscore)))
+                feeling_links_by_poem.setdefault(int(pid), []).append((int(fid), int(vidx), int(rscore)))
+
         era_map = {e["id"]: e for e in eras}
         meter_map = {m["id"]: m for m in meters}
         theme_map = {t["id"]: t for t in themes}
         rhyme_map = {r["id"]: r for r in rhymes}
         ptype_map = {pt["id"]: pt for pt in poem_types}
+        feeling_map = {fl["id"]: fl for fl in feelings}
 
         # Write individual in-repo taxonomy JSONs
         for name, data in [
@@ -395,6 +484,7 @@ def export_all(
             ("rhymes", rhymes),
             ("poem_types", poem_types),
             ("collections", collections),
+            ("collection_poems", collection_poems),
             ("feelings", feelings),
             ("featured_verses", featured_verses),
         ]:
@@ -414,17 +504,16 @@ def export_all(
                 w.writerows(featured_verses)
 
         # ── Step 3: Export Poets (JSONL, JSON, CSV, Parquet) ──────────────────
-        print("[3/8] Decoding & exporting 17,244 poets...", flush=True)
+        print("[3/8] Decoding & exporting poets...", flush=True)
         poets: list[dict[str, Any]] = []
         poet_name_map: dict[int, str] = {}
-        poet_slug_map: dict[int, str] = {}
 
         for r in con.execute(
             "SELECT id, slug, era_id, name, name_vocalized, name_norm, nickname, "
-            "dates_hijri, dates_gregorian, has_avatar, poem_count, verse_count, bio_z "
+            "dates_hijri, dates_gregorian, poem_count, verse_count, bio_z "
             "FROM poets ORDER BY id ASC"
         ):
-            bio = decode_bio(r["bio_z"])
+            bio = decode_bio(r["bio_z"], bio_is_raw=bio_is_raw)
             era = era_map.get(r["era_id"], {})
             poet = {
                 "id": r["id"],
@@ -443,7 +532,6 @@ def export_all(
             }
             poets.append(poet)
             poet_name_map[r["id"]] = r["name"]
-            poet_slug_map[r["id"]] = r["slug"]
 
         with gzip.open(dist_dir / "poets.jsonl.gz", "wt", encoding="utf-8", compresslevel=6) as f:
             for p in poets:
@@ -474,7 +562,7 @@ def export_all(
         )
 
         # ── Step 4: Initialize Plain-Text Developer SQLite DB ─────────────────
-        plain_db_path = tmp_dir / "bayt_al_qaseed_plain.db"
+        plain_db_path = tmp_dir / "diwan_al_arab_plain.db"
         plain_con: sqlite3.Connection | None = None
         if not skip_plain_sqlite:
             print("[4/8] Initializing plain-text developer SQLite schema...", flush=True)
@@ -536,36 +624,11 @@ def export_all(
                     for p in poets
                 ],
             )
-            plain_con.executemany(
-                "INSERT INTO collection_poems VALUES (?,?)",
-                [(cp["collection_id"], cp["poem_id"]) for cp in collection_poems],
-            )
-            plain_con.executemany(
-                "INSERT INTO featured_verses VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-                [
-                    (
-                        fv["id"],
-                        fv["poem_id"],
-                        fv["poet_id"],
-                        fv["era_id"],
-                        fv["verse_index"],
-                        fv["verse_count"],
-                        fv["sadr"],
-                        fv["ajuz"],
-                        fv["poet_name"],
-                        fv["era_name"],
-                        fv["category"],
-                        fv["tag"],
-                    )
-                    for fv in featured_verses
-                ],
-            )
             plain_con.commit()
 
-        # ── Step 5: Single-Pass Streaming Export of All 338,134 Poems & 5.62M Verses ──
-        print("[5/8] Streaming 338,134 poems & 5.62M verses into all formats...", flush=True)
+        # ── Step 5: Single-Pass Streaming Export of All Poems & Verses ────────
+        print("[5/8] Streaming all poems & verses into all open formats...", flush=True)
 
-        # Group poem metadata by block_id so each content_block is fetched & decoded ONCE
         poems_by_block: dict[int, list[tuple]] = {}
         total_poems_expected = 0
         for row in con.execute(
@@ -577,6 +640,10 @@ def export_all(
             poems_by_block.setdefault(row[14], []).append(tuple(row))
             total_poems_expected += 1
 
+        collection_poem_ids = {cp["poem_id"] for cp in collection_poems}
+        collection_poem_summary: dict[int, dict[str, Any]] = {}
+        feeling_verses_enriched: list[dict[str, Any]] = []
+
         era_json_dir = tmp_dir / "poems_by_era"
         era_json_dir.mkdir(parents=True, exist_ok=True)
         era_files: dict[int, tuple[Path, io.TextIOWrapper, bool]] = {}
@@ -586,7 +653,6 @@ def export_all(
             ef_fh.write("[\n")
             era_files[e["id"]] = (ef_path, ef_fh, True)
 
-        # Parquet schemas
         poems_pq_writer = None
         verses_pq_writer = None
         poems_pa_schema = None
@@ -696,6 +762,7 @@ def export_all(
 
                     body = unpack_arabic(block_bytes[offset : offset + length])
                     verses = parse_verses(body)
+                    actual_vcount = len(verses) if verses else verse_count
                     poet_name = poet_name_map.get(poet_id, "")
                     era_name = era_map.get(era_id, {}).get("name", "")
                     meter_name = meter_map.get(meter_id, {}).get("name", "")
@@ -704,6 +771,40 @@ def export_all(
                     rhyme_name = rhyme_obj.get("name", "")
                     rhyme_letter = rhyme_obj.get("letter", "")
                     ptype_name = ptype_map.get(poem_type_id, {}).get("name", "") if poem_type_id else ""
+
+                    if pid in collection_poem_ids:
+                        collection_poem_summary[pid] = {
+                            "poem_id": pid,
+                            "slug": slug,
+                            "title": title,
+                            "poet_id": poet_id,
+                            "poet_name": poet_name,
+                            "era_name": era_name,
+                            "meter_name": meter_name,
+                            "rhyme_letter": rhyme_letter,
+                            "verse_count": actual_vcount,
+                        }
+
+                    flinks = feeling_links_by_poem.get(pid)
+                    if flinks:
+                        for fid, vidx, rscore in flinks:
+                            fl = feeling_map.get(fid, {})
+                            v_hit = verses[vidx] if 0 <= vidx < len(verses) else (verses[0] if verses else {"sadr": title, "ajuz": ""})
+                            feeling_verses_enriched.append(
+                                {
+                                    "feeling_id": fid,
+                                    "feeling_slug": fl.get("slug", ""),
+                                    "feeling_name": fl.get("name", ""),
+                                    "poem_id": pid,
+                                    "poet_id": poet_id,
+                                    "poet_name": poet_name,
+                                    "era_name": era_name,
+                                    "verse_index": vidx,
+                                    "rank_score": rscore,
+                                    "sadr": v_hit["sadr"],
+                                    "ajuz": v_hit["ajuz"],
+                                }
+                            )
 
                     poem_obj = {
                         "id": pid,
@@ -724,7 +825,7 @@ def export_all(
                         "poem_type_id": poem_type_id,
                         "poem_type_name": ptype_name,
                         "meter_note": meter_note,
-                        "verse_count": len(verses) if verses else verse_count,
+                        "verse_count": actual_vcount,
                         "has_diacritics": bool(has_diacritics),
                         "is_free_verse": bool(is_free_verse),
                         "verses": verses,
@@ -749,8 +850,8 @@ def export_all(
                         [
                             pid, slug, title, poet_id, poet_name, era_id, era_name,
                             meter_id, meter_name, theme_id or "", theme_name, rhyme_id,
-                            rhyme_letter, ptype_name, verse_count, has_diacritics,
-                            is_free_verse, body,
+                            rhyme_letter, ptype_name, actual_vcount, int(bool(has_diacritics)),
+                            int(bool(is_free_verse)), body,
                         ]
                     )
 
@@ -765,7 +866,6 @@ def export_all(
                         else:
                             f_plain_txt.write(f"{sadr}\n")
 
-                        # Verses JSONL & CSV
                         f_verses_jsonl.write(
                             json.dumps(
                                 {
@@ -821,7 +921,7 @@ def export_all(
                                 "poem_type_id": poem_type_id,
                                 "poem_type_name": ptype_name,
                                 "meter_note": meter_note,
-                                "verse_count": verse_count,
+                                "verse_count": actual_vcount,
                                 "has_diacritics": bool(has_diacritics),
                                 "is_free_verse": bool(is_free_verse),
                                 "body": body,
@@ -834,13 +934,13 @@ def export_all(
                             (
                                 pid, slug, poet_id, era_id, meter_id, theme_id,
                                 rhyme_id, poem_type_id, meter_note, title,
-                                title_norm, verse_count, has_diacritics,
-                                is_free_verse, body,
+                                title_norm, actual_vcount, int(bool(has_diacritics)),
+                                int(bool(is_free_verse)), body,
                             )
                         )
                         fts_batch_sql.append((pid, normalize_arabic(f"{title} {body}")))
 
-                    # 7. Curated diverse in-repo sample (balanced across eras, 5..30 verses, vocalized preferred)
+                    # 7. Curated diverse in-repo sample (balanced across eras, vocalized preferred)
                     if (
                         len(sample_poems) < sample_limit
                         and sample_eras_seen.get(era_id, 0) < max(8, sample_limit // 10)
@@ -865,7 +965,6 @@ def export_all(
 
                     poems_exported += 1
 
-                # Flush batches periodically to keep RAM bounded
                 if plain_con is not None and len(poem_batch_sql) >= 2500:
                     plain_con.executemany(
                         "INSERT INTO poems VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -899,17 +998,47 @@ def export_all(
                     )
 
             # Final flushes
-            if plain_con is not None and poem_batch_sql:
+            if plain_con is not None:
+                if poem_batch_sql:
+                    plain_con.executemany(
+                        "INSERT INTO poems VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        poem_batch_sql,
+                    )
+                    plain_con.executemany(
+                        "INSERT INTO poems_body_fts(rowid, body_norm) VALUES (?,?)",
+                        fts_batch_sql,
+                    )
+                    poem_batch_sql.clear()
+                    fts_batch_sql.clear()
                 plain_con.executemany(
-                    "INSERT INTO poems VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    poem_batch_sql,
+                    "INSERT OR IGNORE INTO collection_poems VALUES (?,?)",
+                    [(cp["collection_id"], cp["poem_id"]) for cp in collection_poems],
                 )
+                if feeling_verses_raw:
+                    plain_con.executemany(
+                        "INSERT OR IGNORE INTO feeling_verses VALUES (?,?,?,?)",
+                        feeling_verses_raw,
+                    )
                 plain_con.executemany(
-                    "INSERT INTO poems_body_fts(rowid, body_norm) VALUES (?,?)",
-                    fts_batch_sql,
+                    "INSERT INTO featured_verses VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                    [
+                        (
+                            fv["id"],
+                            fv["poem_id"],
+                            fv["poet_id"],
+                            fv["era_id"],
+                            fv["verse_index"],
+                            fv["verse_count"],
+                            fv["sadr"],
+                            fv["ajuz"],
+                            fv["poet_name"],
+                            fv["era_name"],
+                            fv["category"],
+                            fv["tag"],
+                        )
+                        for fv in featured_verses
+                    ],
                 )
-                poem_batch_sql.clear()
-                fts_batch_sql.clear()
                 plain_con.commit()
 
             if poems_pq_writer is not None:
@@ -929,6 +1058,93 @@ def export_all(
                 verses_pq_writer.close()
 
         con.close()
+
+        # Export Enriched Collections Bundle (`dist/collections.json`)
+        collections_enriched = []
+        poems_by_cid: dict[int, list[dict[str, Any]]] = {}
+        for cp in collection_poems:
+            summary = collection_poem_summary.get(cp["poem_id"])
+            if summary:
+                poems_by_cid.setdefault(cp["collection_id"], []).append(summary)
+        for col in collections:
+            collections_enriched.append(
+                {
+                    **col,
+                    "poems": poems_by_cid.get(col["id"], []),
+                }
+            )
+        (dist_dir / "collections.json").write_text(
+            json.dumps(collections_enriched, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+        # Export Enriched Feeling Verses (`feeling_verses.jsonl.gz`, `.csv.gz`, `.parquet`, & sample)
+        feeling_verses_enriched.sort(
+            key=lambda x: (x["feeling_id"], -x["rank_score"], x["poem_id"])
+        )
+        if feeling_verses_enriched:
+            fv_cols = [
+                "feeling_id",
+                "feeling_slug",
+                "feeling_name",
+                "poem_id",
+                "poet_id",
+                "poet_name",
+                "era_name",
+                "verse_index",
+                "rank_score",
+                "sadr",
+                "ajuz",
+            ]
+            with gzip.open(
+                dist_dir / "feeling_verses.jsonl.gz", "wt", encoding="utf-8", compresslevel=6
+            ) as f:
+                for fv in feeling_verses_enriched:
+                    f.write(json.dumps(fv, ensure_ascii=False) + "\n")
+            with gzip.open(
+                dist_dir / "feeling_verses.csv.gz",
+                "wt",
+                encoding="utf-8",
+                newline="",
+                compresslevel=6,
+            ) as f:
+                w = csv.DictWriter(f, fieldnames=fv_cols)
+                w.writeheader()
+                w.writerows(feeling_verses_enriched)
+            if pa is not None and pq is not None:
+                fv_schema = pa.schema(
+                    [
+                        ("feeling_id", pa.int16()),
+                        ("feeling_slug", pa.string()),
+                        ("feeling_name", pa.string()),
+                        ("poem_id", pa.int32()),
+                        ("poet_id", pa.int32()),
+                        ("poet_name", pa.string()),
+                        ("era_name", pa.string()),
+                        ("verse_index", pa.int32()),
+                        ("rank_score", pa.int32()),
+                        ("sadr", pa.string()),
+                        ("ajuz", pa.string()),
+                    ]
+                )
+                pq.write_table(
+                    pa.Table.from_pylist(feeling_verses_enriched, schema=fv_schema),
+                    dist_dir / "feeling_verses.parquet",
+                    compression="zstd",
+                    compression_level=9,
+                )
+            # Sample top 2 verses per feeling for immediate in-repo exploration
+            fv_sample: list[dict[str, Any]] = []
+            seen_f: dict[int, int] = {}
+            for fv in feeling_verses_enriched:
+                fid = fv["feeling_id"]
+                if seen_f.get(fid, 0) < 2:
+                    seen_f[fid] = seen_f.get(fid, 0) + 1
+                    fv_sample.append(fv)
+            (samples_dir / "feeling_verses_sample.json").write_text(
+                json.dumps(fv_sample, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
 
         # Close and archive era JSON files into tar.zst
         print("[6/8] Archiving era-partitioned JSON bundle...", flush=True)
@@ -959,7 +1175,7 @@ def export_all(
             )
         shutil.rmtree(era_json_dir, ignore_errors=True)
 
-        # Finalize Plain-Text SQLite DB (indexes, FTS5 rebuild/optimize, metadata, VACUUM, xz)
+        # Finalize Plain-Text SQLite DB
         if plain_con is not None:
             print("[7/8] Building FTS5 indexes, optimizing & compressing plain SQLite...", flush=True)
             plain_con.executescript(
@@ -972,16 +1188,19 @@ def export_all(
                 """
             )
             plain_meta = [
-                ("schema_version", "1"),
-                ("edition", "bayt_al_qaseed_developer_plain_utf8"),
+                ("project", "diwan-al-arab"),
+                ("schema_version", "2"),
+                ("edition", "diwan_al_arab_plain_utf8"),
                 ("release_tag", release_tag),
-                ("source_repo", "Hzifa33/bayt-al-qaseed"),
+                ("dataset_repository", f"https://github.com/{repo_slug}"),
                 ("built_at_utc", dt.datetime.now(dt.timezone.utc).isoformat()),
                 ("era_count", str(len(eras))),
                 ("meter_count", str(len(meters))),
                 ("theme_count", str(len(themes))),
                 ("rhyme_count", str(len(rhymes))),
+                ("collection_count", str(len(collections))),
                 ("feeling_count", str(len(feelings))),
+                ("feeling_verse_count", str(len(feeling_verses_enriched))),
                 ("poet_count", str(len(poets))),
                 ("poem_count", str(poems_exported)),
                 ("verse_count", str(verses_exported)),
@@ -1002,15 +1221,15 @@ def export_all(
                 f"      Plain SQLite uncompressed: {plain_db_path.stat().st_size / 1048576:.1f} MB — compressing to .xz...",
                 flush=True,
             )
-            compress_xz(plain_db_path, dist_dir / "bayt-al-qaseed-plain.db.xz", preset=6)
+            compress_xz(plain_db_path, dist_dir / "diwan-al-arab-plain.db.xz", preset=6)
             plain_db_path.unlink(missing_ok=True)
 
         # Write unified taxonomies.json + stats.json
         stats = {
+            "project": "Diwan Al-Arab — ديوان العرب",
             "release_tag": release_tag,
             "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-            "source_repository": "https://github.com/Hzifa33/bayt-al-qaseed",
-            "dataset_repository": f"https://github.com/{repo_slug}",
+            "repository": f"https://github.com/{repo_slug}",
             "counts": {
                 "verses": verses_exported,
                 "poems": poems_exported,
@@ -1021,7 +1240,9 @@ def export_all(
                 "themes": len(themes),
                 "poem_types": len(poem_types),
                 "collections": len(collections),
+                "collection_poems": len(collection_poems),
                 "feelings": len(feelings),
+                "feeling_verses": len(feeling_verses_enriched),
                 "featured_verses": len(featured_verses),
             },
         }
@@ -1108,14 +1329,14 @@ def export_all(
                 compression="zstd",
             )
 
-        # ── Step 8: Checksums & Machine-Readable Manifest ─────────────────────
-        print("[8/8] Computing SHA-256 checksums and manifest.json...", flush=True)
+        # ── Step 8: Checksums, Manifest & Croissant JSON-LD ───────────────────
+        print("[8/8] Computing SHA-256 checksums, manifest.json & croissant.json...", flush=True)
         assets_meta: list[dict[str, Any]] = []
         sha_lines: list[str] = []
         base_dl = f"https://github.com/{repo_slug}/releases/download/{release_tag}"
 
         for asset in sorted(dist_dir.iterdir()):
-            if not asset.is_file() or asset.name in {"SHA256SUMS.txt", "manifest.json"}:
+            if not asset.is_file() or asset.name in {"SHA256SUMS.txt", "manifest.json", "croissant.json"}:
                 continue
             digest = sha256_file(asset)
             size_bytes = asset.stat().st_size
@@ -1130,8 +1351,6 @@ def export_all(
                 }
             )
 
-        (dist_dir / "SHA256SUMS.txt").write_text("\n".join(sha_lines) + "\n", encoding="utf-8")
-
         manifest = {
             **stats,
             "elapsed_seconds": round(time.perf_counter() - t0, 1),
@@ -1141,21 +1360,31 @@ def export_all(
         (dist_dir / "manifest.json").write_text(manifest_text, encoding="utf-8")
         (repo_root / "data" / "manifest.json").write_text(manifest_text, encoding="utf-8")
 
+        croissant = build_croissant_metadata(manifest, repo_slug=repo_slug, release_tag=release_tag)
+        croissant_text = json.dumps(croissant, ensure_ascii=False, indent=2) + "\n"
+        (dist_dir / "croissant.json").write_text(croissant_text, encoding="utf-8")
+        (repo_root / "data" / "croissant.json").write_text(croissant_text, encoding="utf-8")
+
+        for extra_name in ["manifest.json", "croissant.json"]:
+            efp = dist_dir / extra_name
+            sha_lines.append(f"{sha256_file(efp)}  {extra_name}")
+        (dist_dir / "SHA256SUMS.txt").write_text("\n".join(sha_lines) + "\n", encoding="utf-8")
+
         print(
             f"DONE in {time.perf_counter() - t0:.1f}s — exported {poems_exported:,} poems, "
-            f"{verses_exported:,} verses, {len(poets):,} poets across {len(assets_meta)} release assets!",
+            f"{verses_exported:,} verses, {len(poets):,} poets across {len(assets_meta) + 2} release assets!",
             flush=True,
         )
         return manifest
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Export Bayt Al-Qaseed corpus into developer formats")
-    parser.add_argument("--input", type=Path, required=True, help="Path to bayt_qafiyah_merged.db(.xz|.gz)")
+    parser = argparse.ArgumentParser(description="Export Diwan Al-Arab open Arabic poetry corpus into all formats")
+    parser.add_argument("--input", type=Path, required=True, help="Path to source SQLite corpus (.db|.xz|.gz)")
     parser.add_argument("--dist", type=Path, default=Path("dist"), help="Output release directory")
     parser.add_argument("--repo-root", type=Path, default=Path("."), help="Repository root for data/ & samples/")
-    parser.add_argument("--tag", type=str, default="v1.0.0", help="Release tag for manifest download URLs")
-    parser.add_argument("--repo", type=str, default="Hzifa33/bayt-al-qaseed-dataset", help="GitHub owner/repo")
+    parser.add_argument("--tag", type=str, default="v2.0.0", help="Release tag for manifest download URLs")
+    parser.add_argument("--repo", type=str, default="Hzifa33/diwan-al-arab", help="GitHub owner/repo")
     parser.add_argument("--skip-plain-sqlite", action="store_true", help="Skip building plain SQLite DB")
     parser.add_argument("--sample-limit", type=int, default=100, help="Number of poems in in-repo samples/")
     args = parser.parse_args()

@@ -1,19 +1,21 @@
 {
-  "release_tag": "v1.0.0",
-  "generated_at_utc": "2026-12-12T01:52:26.191569+00:00",
-  "source_repository": "https://github.com/Hzifa33/bayt-al-qaseed",
-  "dataset_repository": "https://github.com/Hzifa33/bayt-al-qaseed-dataset",
+  "project": "Diwan Al-Arab — ديوان العرب",
+  "release_tag": "v2.0.0",
+  "generated_at_utc": "2026-12-19T22:30:00+00:00",
+  "repository": "https://github.com/Hzifa33/diwan-al-arab",
   "counts": {
-    "verses": 5626336,
-    "poems": 338134,
-    "poets": 17244,
+    "verses": 5633690,
+    "poems": 339733,
+    "poets": 17245,
     "eras": 13,
     "meters": 47,
-    "rhymes": 33,
+    "rhymes": 32,
     "themes": 10,
     "poem_types": 3,
-    "collections": 1,
+    "collections": 16,
+    "collection_poems": 695,
     "feelings": 127,
+    "feeling_verses": 26377,
     "featured_verses": 172
   }
 }
