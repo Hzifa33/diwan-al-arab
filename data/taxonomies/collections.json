@@ -2,7 +2,97 @@
   {
     "id": 1,
     "slug": "almuallaqat",
-    "name": "المعلقات",
+    "name": "المعلّقات العشر",
     "poem_count": 10
+  },
+  {
+    "id": 2,
+    "slug": "uyun-alqaseed",
+    "name": "عيون القصيد الخالدة",
+    "poem_count": 50
+  },
+  {
+    "id": 3,
+    "slug": "hikma-wa-amthal",
+    "name": "روائع الحكمة والأمثال",
+    "poem_count": 50
+  },
+  {
+    "id": 4,
+    "slug": "ghazal-udhri",
+    "name": "عيون الغزل والنسيب",
+    "poem_count": 50
+  },
+  {
+    "id": 5,
+    "slug": "marathi-khalida",
+    "name": "المراثي الخالدة",
+    "poem_count": 45
+  },
+  {
+    "id": 6,
+    "slug": "rawai-alandalus",
+    "name": "رياض الأندلس والموشحات",
+    "poem_count": 45
+  },
+  {
+    "id": 7,
+    "slug": "hamasa-wa-fakhr",
+    "name": "ديوان الحماسة والفخر",
+    "poem_count": 45
+  },
+  {
+    "id": 8,
+    "slug": "zuhd-wa-raqaiq",
+    "name": "رقائق الزهد والتأمّل",
+    "poem_count": 45
+  },
+  {
+    "id": 9,
+    "slug": "madih-wa-barda",
+    "name": "المدائح والبرديات",
+    "poem_count": 45
+  },
+  {
+    "id": 10,
+    "slug": "wasf-altabia",
+    "name": "وصف الطبيعة والربيع",
+    "poem_count": 40
+  },
+  {
+    "id": 11,
+    "slug": "itab-wa-shajan",
+    "name": "مختارات العتاب والشجن",
+    "poem_count": 40
+  },
+  {
+    "id": 12,
+    "slug": "fuhul-aljahiliyya",
+    "name": "فحول العصر الجاهلي",
+    "poem_count": 45
+  },
+  {
+    "id": 13,
+    "slug": "dhurwat-alabbasi",
+    "name": "ذروة العصر العباسي",
+    "poem_count": 50
+  },
+  {
+    "id": 14,
+    "slug": "nahda-wa-ihya",
+    "name": "روائع الإحياء والنهضة",
+    "poem_count": 45
+  },
+  {
+    "id": 15,
+    "slug": "short-gems",
+    "name": "مقطوعات قصيرة بليغة",
+    "poem_count": 50
+  },
+  {
+    "id": 16,
+    "slug": "contemporary-voices",
+    "name": "أصوات الشعر المعاصر",
+    "poem_count": 40
   }
 ]

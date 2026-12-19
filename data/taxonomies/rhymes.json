@@ -3,7 +3,7 @@
     "id": 13,
     "name": "راء",
     "letter": "ر",
-    "poem_count": 44439
+    "poem_count": 44635
   },
   {
     "id": 33,
@@ -15,85 +15,85 @@
     "id": 26,
     "name": "لام",
     "letter": "ل",
-    "poem_count": 32947
+    "poem_count": 33086
   },
   {
     "id": 28,
     "name": "نون",
     "letter": "ن",
-    "poem_count": 29621
+    "poem_count": 29704
   },
   {
     "id": 5,
     "name": "باء",
     "letter": "ب",
-    "poem_count": 28961
+    "poem_count": 29098
   },
   {
     "id": 11,
     "name": "دال",
     "letter": "د",
-    "poem_count": 28960
+    "poem_count": 29062
   },
   {
     "id": 27,
     "name": "ميم",
     "letter": "م",
-    "poem_count": 28295
+    "poem_count": 28409
   },
   {
     "id": 24,
     "name": "قاف",
     "letter": "ق",
-    "poem_count": 12925
+    "poem_count": 12999
   },
   {
     "id": 21,
     "name": "عين",
     "letter": "ع",
-    "poem_count": 11114
+    "poem_count": 11180
   },
   {
     "id": 6,
     "name": "تاء",
     "letter": "ت",
-    "poem_count": 10669
+    "poem_count": 10848
   },
   {
     "id": 3,
     "name": "همزة",
     "letter": "ء",
-    "poem_count": 8314
+    "poem_count": 8364
   },
   {
     "id": 23,
     "name": "فاء",
     "letter": "ف",
-    "poem_count": 8259
+    "poem_count": 8304
   },
   {
     "id": 29,
     "name": "هاء",
     "letter": "ه",
-    "poem_count": 8046
+    "poem_count": 8080
   },
   {
     "id": 25,
     "name": "كاف",
     "letter": "ك",
-    "poem_count": 7955
+    "poem_count": 8024
   },
   {
     "id": 9,
     "name": "حاء",
     "letter": "ح",
-    "poem_count": 7519
+    "poem_count": 7596
   },
   {
     "id": 15,
     "name": "سين",
     "letter": "س",
-    "poem_count": 6976
+    "poem_count": 7022
   },
   {
     "id": 4,
@@ -102,99 +102,93 @@
     "poem_count": 3727
   },
   {
-    "id": 8,
-    "name": "جيم",
-    "letter": "ج",
-    "poem_count": 2825
-  },
-  {
     "id": 1,
     "name": "ألف",
     "letter": "ا",
-    "poem_count": 2793
+    "poem_count": 2850
+  },
+  {
+    "id": 8,
+    "name": "جيم",
+    "letter": "ج",
+    "poem_count": 2842
   },
   {
     "id": 31,
     "name": "ياء",
     "letter": "ي",
-    "poem_count": 2462
+    "poem_count": 2525
   },
   {
     "id": 18,
     "name": "ضاد",
     "letter": "ض",
-    "poem_count": 2431
+    "poem_count": 2440
   },
   {
     "id": 2,
     "name": "ألف مقصورة",
     "letter": "ى",
-    "poem_count": 2242
+    "poem_count": 2245
   },
   {
     "id": 16,
     "name": "شين",
     "letter": "ش",
-    "poem_count": 1237
+    "poem_count": 1241
   },
   {
     "id": 19,
     "name": "طاء",
     "letter": "ط",
-    "poem_count": 1208
+    "poem_count": 1212
   },
   {
     "id": 14,
     "name": "زاي",
     "letter": "ز",
-    "poem_count": 1076
+    "poem_count": 1083
   },
   {
     "id": 17,
     "name": "صاد",
     "letter": "ص",
-    "poem_count": 895
+    "poem_count": 901
   },
   {
     "id": 7,
     "name": "ثاء",
     "letter": "ث",
-    "poem_count": 760
+    "poem_count": 762
   },
   {
     "id": 12,
     "name": "ذال",
     "letter": "ذ",
-    "poem_count": 608
+    "poem_count": 609
   },
   {
     "id": 10,
     "name": "خاء",
     "letter": "خ",
-    "poem_count": 477
+    "poem_count": 481
   },
   {
     "id": 30,
     "name": "واو",
     "letter": "و",
-    "poem_count": 438
+    "poem_count": 448
   },
   {
     "id": 22,
     "name": "غين",
     "letter": "غ",
-    "poem_count": 417
+    "poem_count": 418
   },
   {
     "id": 20,
     "name": "ظاء",
     "letter": "ظ",
     "poem_count": 361
-  },
-  {
-    "id": 32,
-    "name": "غير محددة",
-    "letter": "غير محددة",
-    "poem_count": 0
   }
 ]

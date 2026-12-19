@@ -10,7 +10,7 @@
   {
     "id": 2,
     "slug": "mukhadram",
-    "name": "مخضرم",
+    "name": "المخضرم",
     "display_order": 2,
     "poet_count": 70,
     "poem_count": 4330
@@ -92,8 +92,8 @@
     "slug": "muasir",
     "name": "المعاصر",
     "display_order": 12,
-    "poet_count": 841,
-    "poem_count": 8611
+    "poet_count": 842,
+    "poem_count": 10210
   },
   {
     "id": 13,

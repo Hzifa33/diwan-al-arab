@@ -3,19 +3,19 @@
     "id": 31,
     "slug": "ghayrmaruf",
     "name": "غير مصنّف",
-    "poem_count": 72655
+    "poem_count": 72659
   },
   {
     "id": 11,
     "slug": "alkamil",
     "name": "الكامل",
-    "poem_count": 44589
+    "poem_count": 45125
   },
   {
     "id": 10,
     "slug": "altawil",
     "name": "الطويل",
-    "poem_count": 44014
+    "poem_count": 44225
   },
   {
     "id": 45,
@@ -27,19 +27,19 @@
     "id": 3,
     "slug": "albasit",
     "name": "البسيط",
-    "poem_count": 29561
+    "poem_count": 30000
   },
   {
     "id": 23,
     "slug": "alwafir",
     "name": "الوافر",
-    "poem_count": 21587
+    "poem_count": 21787
   },
   {
     "id": 5,
     "slug": "alkhafif",
     "name": "الخفيف",
-    "poem_count": 16234
+    "poem_count": 16239
   },
   {
     "id": 47,
@@ -51,43 +51,43 @@
     "id": 13,
     "slug": "almutakarib",
     "name": "المتقارب",
-    "poem_count": 9629
+    "poem_count": 9743
   },
   {
     "id": 7,
     "slug": "alrajz",
     "name": "الرجز",
-    "poem_count": 9134
+    "poem_count": 9136
   },
   {
     "id": 9,
     "slug": "alsarie",
     "name": "السريع",
-    "poem_count": 9047
+    "poem_count": 9055
   },
   {
     "id": 8,
     "slug": "alramal",
     "name": "الرمل",
-    "poem_count": 7915
+    "poem_count": 7934
   },
   {
     "id": 19,
     "slug": "almunsarih",
     "name": "المنسرح",
-    "poem_count": 3715
+    "poem_count": 3716
   },
   {
     "id": 14,
     "slug": "almujtath",
     "name": "المجتث",
-    "poem_count": 3011
+    "poem_count": 3018
   },
   {
     "id": 36,
     "slug": "majzualkamil",
     "name": "مجزوء الكامل",
-    "poem_count": 2410
+    "poem_count": 2426
   },
   {
     "id": 21,
@@ -105,7 +105,13 @@
     "id": 35,
     "slug": "majzualramal",
     "name": "مجزوء الرمل",
-    "poem_count": 1202
+    "poem_count": 1211
+  },
+  {
+    "id": 39,
+    "slug": "majzualwafir",
+    "name": "مجزوء الوافر",
+    "poem_count": 1127
   },
   {
     "id": 6,
@@ -114,22 +120,16 @@
     "poem_count": 1119
   },
   {
-    "id": 39,
-    "slug": "majzualwafir",
-    "name": "مجزوء الوافر",
-    "poem_count": 1107
-  },
-  {
     "id": 22,
     "slug": "alhazaj",
     "name": "الهزج",
-    "poem_count": 1032
+    "poem_count": 1033
   },
   {
     "id": 15,
     "slug": "almadid",
     "name": "المديد",
-    "poem_count": 963
+    "poem_count": 964
   },
   {
     "id": 29,
@@ -162,16 +162,16 @@
     "poem_count": 257
   },
   {
+    "id": 34,
+    "slug": "majzualrajaz",
+    "name": "مجزوء الرجز",
+    "poem_count": 242
+  },
+  {
     "id": 41,
     "slug": "mashturalrajaz",
     "name": "مشطور الرجز",
     "poem_count": 241
-  },
-  {
-    "id": 34,
-    "slug": "majzualrajaz",
-    "name": "مجزوء الرجز",
-    "poem_count": 239
   },
   {
     "id": 40,
@@ -213,13 +213,13 @@
     "id": 33,
     "slug": "majzualkhafif",
     "name": "مجزوء الخفيف",
-    "poem_count": 68
+    "poem_count": 70
   },
   {
     "id": 32,
     "slug": "majzualbasit",
     "name": "مجزوء البسيط",
-    "poem_count": 64
+    "poem_count": 65
   },
   {
     "id": 24,
@@ -248,7 +248,7 @@
   {
     "id": 2,
     "slug": "ahdhalwafir",
-    "name": "أحذ الوافر",
+    "name": "الوافر المجزوء",
     "poem_count": 43
   },
   {
@@ -272,7 +272,7 @@
   {
     "id": 44,
     "slug": "manhukalmutadarik",
-    "name": "منهوك المتدارك",
+    "name": "المتدارك المجزوء",
     "poem_count": 11
   },
   {

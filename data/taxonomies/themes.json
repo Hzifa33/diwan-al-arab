@@ -3,60 +3,60 @@
     "id": 1,
     "slug": "almutafarriqat",
     "name": "المتفرقات",
-    "poem_count": 190754
+    "poem_count": 195052
   },
   {
     "id": 2,
     "slug": "alnasib",
     "name": "النسيب",
-    "poem_count": 46644
+    "poem_count": 47003
   },
   {
     "id": 3,
     "slug": "almadih",
     "name": "المديح",
-    "poem_count": 27727
+    "poem_count": 27827
   },
   {
     "id": 4,
     "slug": "alhikma",
     "name": "الحكمة",
-    "poem_count": 22189
+    "poem_count": 22647
   },
   {
     "id": 5,
     "slug": "alhija",
     "name": "الهجاء",
-    "poem_count": 10918
+    "poem_count": 10983
   },
   {
     "id": 6,
     "slug": "alitab",
     "name": "العتاب",
-    "poem_count": 10847
+    "poem_count": 10972
   },
   {
     "id": 7,
     "slug": "alzuhd",
     "name": "الزهد",
-    "poem_count": 10733
+    "poem_count": 10875
   },
   {
     "id": 8,
     "slug": "alritha",
     "name": "الرثاء",
-    "poem_count": 9164
+    "poem_count": 9270
   },
   {
     "id": 9,
     "slug": "alhamasa",
     "name": "الحماسة",
-    "poem_count": 3212
+    "poem_count": 3337
   },
   {
     "id": 10,
     "slug": "alwasf",
     "name": "الوصف",
-    "poem_count": 1592
+    "poem_count": 1767
   }
 ]

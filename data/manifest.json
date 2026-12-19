@@ -1,7 +1,7 @@
 {
   "project": "Diwan Al-Arab — ديوان العرب",
   "release_tag": "v2.0.0",
-  "generated_at_utc": "2026-12-19T22:30:00+00:00",
+  "generated_at_utc": "2026-12-19T23:00:10.368219+00:00",
   "repository": "https://github.com/Hzifa33/diwan-al-arab",
   "counts": {
     "verses": 5633690,
@@ -18,5 +18,154 @@
     "feeling_verses": 26377,
     "featured_verses": 172
   },
-  "assets": []
+  "elapsed_seconds": 413.1,
+  "assets": [
+    {
+      "name": "collections.json",
+      "size_bytes": 245411,
+      "size_mb": 0.23,
+      "sha256": "a6d055a3bd72e9cf278d51154ebcebbf6404284fba5e8715531548fcce316787",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/collections.json"
+    },
+    {
+      "name": "corpus-plain-text.txt.zst",
+      "size_bytes": 156200532,
+      "size_mb": 148.96,
+      "sha256": "610f7a2ab07035b0f74044049d39245ba75d518c3e405f829a3f1f614fd43910",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/corpus-plain-text.txt.zst"
+    },
+    {
+      "name": "diwan-al-arab-compact.db.xz",
+      "size_bytes": 141092020,
+      "size_mb": 134.56,
+      "sha256": "9739454d603a8904f3fe20ec31ca9eac68cd311467b5de9c4be41192b67e6ebb",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-compact.db.xz"
+    },
+    {
+      "name": "diwan-al-arab-plain.db.xz",
+      "size_bytes": 200451256,
+      "size_mb": 191.17,
+      "sha256": "1b327041ab32c3793dbd7d8f15a292abaa8e4d04028d9bec11196153373ce534",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-plain.db.xz"
+    },
+    {
+      "name": "featured_verses.csv",
+      "size_bytes": 45921,
+      "size_mb": 0.04,
+      "sha256": "ee53845e59d3289c26eeeaeda25206dc0cadbe98b9e875cf79d0a1e65c6cc5ba",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/featured_verses.csv"
+    },
+    {
+      "name": "featured_verses.json",
+      "size_bytes": 81435,
+      "size_mb": 0.08,
+      "sha256": "4d998296692b5931ef32ee373ac026975ef7ab0b7b72d29cfe06c27a4da82cfd",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/featured_verses.json"
+    },
+    {
+      "name": "feeling_verses.csv.gz",
+      "size_bytes": 1557194,
+      "size_mb": 1.49,
+      "sha256": "a586803a6a550ac4eb3cc96a2102ebae0616ed79ba96d6a72a4e7c431b31dfdc",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/feeling_verses.csv.gz"
+    },
+    {
+      "name": "feeling_verses.jsonl.gz",
+      "size_bytes": 1742575,
+      "size_mb": 1.66,
+      "sha256": "4fff01333ec9c7b0cc2f94c53cf0a1436806c4838e456f2938f9274838538521",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/feeling_verses.jsonl.gz"
+    },
+    {
+      "name": "feeling_verses.parquet",
+      "size_bytes": 1091111,
+      "size_mb": 1.04,
+      "sha256": "9655a0fab5c27e0d94d1b9884f608d665cdcddffd3b919d56f1db958cd9824d2",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/feeling_verses.parquet"
+    },
+    {
+      "name": "poems-by-era-json.tar.zst",
+      "size_bytes": 170544279,
+      "size_mb": 162.64,
+      "sha256": "865ac20cf7d569e9445281f445d6abdd64d649648662293e2525a39f0a752961",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems-by-era-json.tar.zst"
+    },
+    {
+      "name": "poems.csv.zst",
+      "size_bytes": 160882032,
+      "size_mb": 153.43,
+      "sha256": "0fd6b0c2eaf1ad39d67d1a1787b8b4d9a763d11a513268e760d637f6ebcf0abd",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.csv.zst"
+    },
+    {
+      "name": "poems.jsonl.zst",
+      "size_bytes": 175189010,
+      "size_mb": 167.07,
+      "sha256": "1512ef6a1d5cdc1912321d64f9f08e472d2fea714721d200327799e250031f3e",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.jsonl.zst"
+    },
+    {
+      "name": "poems.parquet",
+      "size_bytes": 170570549,
+      "size_mb": 162.67,
+      "sha256": "336aa7aa0b4220684d3684e185447dc0395b1481306607027c3c155ffbf3a1ea",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.parquet"
+    },
+    {
+      "name": "poets.csv.gz",
+      "size_bytes": 7589535,
+      "size_mb": 7.24,
+      "sha256": "34da52af7f2cd0d5e22532f78a92e6726e6fbc6c3e3546bd24928ccebc0af014",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.csv.gz"
+    },
+    {
+      "name": "poets.json.gz",
+      "size_bytes": 7877279,
+      "size_mb": 7.51,
+      "sha256": "738d45a1f1e388dbc88d371d6acd014dc604f6ec28145fafd5a88e682f518e7f",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.json.gz"
+    },
+    {
+      "name": "poets.jsonl.gz",
+      "size_bytes": 7875059,
+      "size_mb": 7.51,
+      "sha256": "9a4be361fab0c149e367254a5a9c840d998fdef2adafdd6cb401b3e378fc7d5d",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.jsonl.gz"
+    },
+    {
+      "name": "poets.parquet",
+      "size_bytes": 6822057,
+      "size_mb": 6.51,
+      "sha256": "d2910a026cc25fde861212b99e10a884e708e9618b13ffd1ad652214b3e084fc",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.parquet"
+    },
+    {
+      "name": "taxonomies.json",
+      "size_bytes": 36958,
+      "size_mb": 0.04,
+      "sha256": "4e3327132f83438722ed4d2f9adf645e7511d84b5fd2f6d93039447889ddfc21",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/taxonomies.json"
+    },
+    {
+      "name": "verses.csv.zst",
+      "size_bytes": 168978912,
+      "size_mb": 161.15,
+      "sha256": "960b9ff2ef1b51cb4904df51066f29d0b3166dbce30444cfe77e69f3fabcc55a",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/verses.csv.zst"
+    },
+    {
+      "name": "verses.jsonl.zst",
+      "size_bytes": 183667195,
+      "size_mb": 175.16,
+      "sha256": "82d52f27929f5bafd5097439f7bace673a54e8c885a5c4384e0f4266585e73c0",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/verses.jsonl.zst"
+    },
+    {
+      "name": "verses.parquet",
+      "size_bytes": 173409618,
+      "size_mb": 165.38,
+      "sha256": "c4cdfe9048dbde6a2fa28b8ae171fd96708c4446b16f441ec0169daa43913923",
+      "download_url": "https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/verses.parquet"
+    }
+  ]
 }

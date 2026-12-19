@@ -5,7 +5,7 @@
     "name": "السرور",
     "wheel_term": "Happy",
     "parent_slug": null,
-    "verse_count": 86418
+    "verse_count": 1203
   },
   {
     "id": 2,
@@ -13,7 +13,7 @@
     "name": "المرح",
     "wheel_term": "Playful",
     "parent_slug": "alsurur",
-    "verse_count": 8355
+    "verse_count": 167
   },
   {
     "id": 3,
@@ -21,7 +21,7 @@
     "name": "الصبوة",
     "wheel_term": "Aroused",
     "parent_slug": "almarah",
-    "verse_count": 7297
+    "verse_count": 182
   },
   {
     "id": 4,
@@ -29,7 +29,7 @@
     "name": "العبث",
     "wheel_term": "Cheeky",
     "parent_slug": "almarah",
-    "verse_count": 295
+    "verse_count": 161
   },
   {
     "id": 5,
@@ -37,7 +37,7 @@
     "name": "الرضا",
     "wheel_term": "Content",
     "parent_slug": "alsurur",
-    "verse_count": 4153
+    "verse_count": 258
   },
   {
     "id": 6,
@@ -45,7 +45,7 @@
     "name": "الحرية",
     "wheel_term": "Free",
     "parent_slug": "alrida",
-    "verse_count": 123
+    "verse_count": 161
   },
   {
     "id": 7,
@@ -53,7 +53,7 @@
     "name": "البهجة",
     "wheel_term": "Joyful",
     "parent_slug": "alrida",
-    "verse_count": 1178
+    "verse_count": 335
   },
   {
     "id": 8,
@@ -61,7 +61,7 @@
     "name": "الاهتمام",
     "wheel_term": "Interested",
     "parent_slug": "alsurur",
-    "verse_count": 363
+    "verse_count": 160
   },
   {
     "id": 9,
@@ -69,7 +69,7 @@
     "name": "الفضول",
     "wheel_term": "Curious",
     "parent_slug": "alihtimam",
-    "verse_count": 78
+    "verse_count": 161
   },
   {
     "id": 10,
@@ -77,7 +77,7 @@
     "name": "التساؤل",
     "wheel_term": "Inquisitive",
     "parent_slug": "alihtimam",
-    "verse_count": 139
+    "verse_count": 163
   },
   {
     "id": 11,
@@ -85,7 +85,7 @@
     "name": "الفخر",
     "wheel_term": "Proud",
     "parent_slug": "alsurur",
-    "verse_count": 16207
+    "verse_count": 226
   },
   {
     "id": 12,
@@ -93,7 +93,7 @@
     "name": "الظفر",
     "wheel_term": "Successful",
     "parent_slug": "alfakhr",
-    "verse_count": 438
+    "verse_count": 161
   },
   {
     "id": 13,
@@ -101,7 +101,7 @@
     "name": "الاعتداد",
     "wheel_term": "Confident",
     "parent_slug": "alfakhr",
-    "verse_count": 2832
+    "verse_count": 172
   },
   {
     "id": 14,
@@ -109,7 +109,7 @@
     "name": "القبول",
     "wheel_term": "Accepted",
     "parent_slug": "alsurur",
-    "verse_count": 507
+    "verse_count": 160
   },
   {
     "id": 15,
@@ -117,7 +117,7 @@
     "name": "الإجلال",
     "wheel_term": "Respected",
     "parent_slug": "alqabul",
-    "verse_count": 425
+    "verse_count": 276
   },
   {
     "id": 16,
@@ -125,7 +125,7 @@
     "name": "التقدير",
     "wheel_term": "Valued",
     "parent_slug": "alqabul",
-    "verse_count": 53
+    "verse_count": 168
   },
   {
     "id": 17,
@@ -133,7 +133,7 @@
     "name": "العزة",
     "wheel_term": "Powerful",
     "parent_slug": "alsurur",
-    "verse_count": 2815
+    "verse_count": 214
   },
   {
     "id": 18,
@@ -141,7 +141,7 @@
     "name": "الإقدام",
     "wheel_term": "Courageous",
     "parent_slug": "alizza",
-    "verse_count": 1310
+    "verse_count": 173
   },
   {
     "id": 19,
@@ -149,7 +149,7 @@
     "name": "الإبداع",
     "wheel_term": "Creative",
     "parent_slug": "alizza",
-    "verse_count": 60
+    "verse_count": 165
   },
   {
     "id": 20,
@@ -157,7 +157,7 @@
     "name": "السكينة",
     "wheel_term": "Peaceful",
     "parent_slug": "alsurur",
-    "verse_count": 44350
+    "verse_count": 166
   },
   {
     "id": 21,
@@ -165,7 +165,7 @@
     "name": "الحب",
     "wheel_term": "Loving",
     "parent_slug": "alsakina",
-    "verse_count": 40830
+    "verse_count": 559
   },
   {
     "id": 22,
@@ -173,7 +173,7 @@
     "name": "الشكر",
     "wheel_term": "Thankful",
     "parent_slug": "alsakina",
-    "verse_count": 2939
+    "verse_count": 178
   },
   {
     "id": 23,
@@ -181,7 +181,7 @@
     "name": "الثقة",
     "wheel_term": "Trusting",
     "parent_slug": "alsurur",
-    "verse_count": 4467
+    "verse_count": 160
   },
   {
     "id": 24,
@@ -189,7 +189,7 @@
     "name": "الرقة",
     "wheel_term": "Sensitive",
     "parent_slug": "althiqa",
-    "verse_count": 648
+    "verse_count": 219
   },
   {
     "id": 25,
@@ -197,7 +197,7 @@
     "name": "المودة",
     "wheel_term": "Intimate",
     "parent_slug": "althiqa",
-    "verse_count": 2019
+    "verse_count": 255
   },
   {
     "id": 26,
@@ -205,7 +205,7 @@
     "name": "التفاؤل",
     "wheel_term": "Optimistic",
     "parent_slug": "alsurur",
-    "verse_count": 4892
+    "verse_count": 160
   },
   {
     "id": 27,
@@ -213,7 +213,7 @@
     "name": "الأمل",
     "wheel_term": "Hopeful",
     "parent_slug": "altafaul",
-    "verse_count": 4212
+    "verse_count": 311
   },
   {
     "id": 28,
@@ -221,7 +221,7 @@
     "name": "الإلهام",
     "wheel_term": "Inspired",
     "parent_slug": "altafaul",
-    "verse_count": 25
+    "verse_count": 224
   },
   {
     "id": 29,
@@ -229,7 +229,7 @@
     "name": "التعجب",
     "wheel_term": "Surprised",
     "parent_slug": null,
-    "verse_count": 11780
+    "verse_count": 478
   },
   {
     "id": 30,
@@ -237,7 +237,7 @@
     "name": "الارتياع",
     "wheel_term": "Startled",
     "parent_slug": "altaajjub",
-    "verse_count": 1061
+    "verse_count": 160
   },
   {
     "id": 31,
@@ -245,7 +245,7 @@
     "name": "الصدمة",
     "wheel_term": "Shocked",
     "parent_slug": "alirtiya",
-    "verse_count": 125
+    "verse_count": 162
   },
   {
     "id": 32,
@@ -253,7 +253,7 @@
     "name": "الجزع",
     "wheel_term": "Dismayed",
     "parent_slug": "alirtiya",
-    "verse_count": 700
+    "verse_count": 161
   },
   {
     "id": 33,
@@ -261,7 +261,7 @@
     "name": "الحيرة",
     "wheel_term": "Confused",
     "parent_slug": "altaajjub",
-    "verse_count": 2368
+    "verse_count": 249
   },
   {
     "id": 34,
@@ -269,7 +269,7 @@
     "name": "خيبة الظن",
     "wheel_term": "Disillusioned",
     "parent_slug": "alhayra",
-    "verse_count": 1379
+    "verse_count": 229
   },
   {
     "id": 35,
@@ -277,7 +277,7 @@
     "name": "الالتباس",
     "wheel_term": "Perplexed",
     "parent_slug": "alhayra",
-    "verse_count": 3
+    "verse_count": 160
   },
   {
     "id": 36,
@@ -285,7 +285,7 @@
     "name": "الانبهار",
     "wheel_term": "Amazed",
     "parent_slug": "altaajjub",
-    "verse_count": 2491
+    "verse_count": 219
   },
   {
     "id": 37,
@@ -293,7 +293,7 @@
     "name": "الذهول",
     "wheel_term": "Astonished",
     "parent_slug": "alinbihar",
-    "verse_count": 40
+    "verse_count": 166
   },
   {
     "id": 38,
@@ -301,7 +301,7 @@
     "name": "الهيبة",
     "wheel_term": "Awe",
     "parent_slug": "alinbihar",
-    "verse_count": 295
+    "verse_count": 167
   },
   {
     "id": 39,
@@ -309,7 +309,7 @@
     "name": "الحماسة",
     "wheel_term": "Excited",
     "parent_slug": "altaajjub",
-    "verse_count": 1792
+    "verse_count": 170
   },
   {
     "id": 40,
@@ -317,7 +317,7 @@
     "name": "التلهف",
     "wheel_term": "Eager",
     "parent_slug": "alhamasa",
-    "verse_count": 596
+    "verse_count": 318
   },
   {
     "id": 41,
@@ -325,7 +325,7 @@
     "name": "النشاط",
     "wheel_term": "Energetic",
     "parent_slug": "alhamasa",
-    "verse_count": 17
+    "verse_count": 160
   },
   {
     "id": 42,
@@ -333,7 +333,7 @@
     "name": "الضيق",
     "wheel_term": "Bad",
     "parent_slug": null,
-    "verse_count": 1190
+    "verse_count": 343
   },
   {
     "id": 43,
@@ -341,7 +341,7 @@
     "name": "السأم",
     "wheel_term": "Bored",
     "parent_slug": "aldiq",
-    "verse_count": 270
+    "verse_count": 179
   },
   {
     "id": 44,
@@ -349,7 +349,7 @@
     "name": "الفتور",
     "wheel_term": "Indifferent",
     "parent_slug": "alsaam",
-    "verse_count": 19
+    "verse_count": 160
   },
   {
     "id": 45,
@@ -357,7 +357,7 @@
     "name": "الخمول",
     "wheel_term": "Apathetic",
     "parent_slug": "alsaam",
-    "verse_count": 12
+    "verse_count": 159
   },
   {
     "id": 46,
@@ -365,7 +365,7 @@
     "name": "الانشغال",
     "wheel_term": "Busy",
     "parent_slug": "aldiq",
-    "verse_count": 275
+    "verse_count": 160
   },
   {
     "id": 47,
@@ -373,7 +373,7 @@
     "name": "الضغط",
     "wheel_term": "Pressured",
     "parent_slug": "alinshighal",
-    "verse_count": 101
+    "verse_count": 160
   },
   {
     "id": 48,
@@ -381,7 +381,7 @@
     "name": "الاستعجال",
     "wheel_term": "Rushed",
     "parent_slug": "alinshighal",
-    "verse_count": 77
+    "verse_count": 160
   },
   {
     "id": 49,
@@ -389,7 +389,7 @@
     "name": "الكرب",
     "wheel_term": "Stressed",
     "parent_slug": "aldiq",
-    "verse_count": 336
+    "verse_count": 286
   },
   {
     "id": 50,
@@ -397,7 +397,7 @@
     "name": "الإنهاك",
     "wheel_term": "Overwhelmed",
     "parent_slug": "alkarb",
-    "verse_count": 8
+    "verse_count": 160
   },
   {
     "id": 51,
@@ -405,7 +405,7 @@
     "name": "التعب",
     "wheel_term": "Tired",
     "parent_slug": "aldiq",
-    "verse_count": 245
+    "verse_count": 208
   },
   {
     "id": 52,
@@ -413,7 +413,7 @@
     "name": "الوسن",
     "wheel_term": "Sleepy",
     "parent_slug": "altaab",
-    "verse_count": 40
+    "verse_count": 160
   },
   {
     "id": 53,
@@ -421,7 +421,7 @@
     "name": "الشرود",
     "wheel_term": "Unfocussed",
     "parent_slug": "altaab",
-    "verse_count": 1
+    "verse_count": 160
   },
   {
     "id": 54,
@@ -429,7 +429,7 @@
     "name": "الخوف",
     "wheel_term": "Fearful",
     "parent_slug": null,
-    "verse_count": 8707
+    "verse_count": 314
   },
   {
     "id": 55,
@@ -437,7 +437,7 @@
     "name": "الذعر",
     "wheel_term": "Scared",
     "parent_slug": "alkhawf",
-    "verse_count": 255
+    "verse_count": 161
   },
   {
     "id": 56,
@@ -445,7 +445,7 @@
     "name": "قلة الحيلة",
     "wheel_term": "Helpless",
     "parent_slug": "aldhur",
-    "verse_count": 119
+    "verse_count": 161
   },
   {
     "id": 57,
@@ -453,7 +453,7 @@
     "name": "الروع",
     "wheel_term": "Frightened",
     "parent_slug": "aldhur",
-    "verse_count": 78
+    "verse_count": 162
   },
   {
     "id": 58,
@@ -461,7 +461,7 @@
     "name": "القلق",
     "wheel_term": "Anxious",
     "parent_slug": "alkhawf",
-    "verse_count": 4456
+    "verse_count": 166
   },
   {
     "id": 59,
@@ -469,7 +469,7 @@
     "name": "الغم",
     "wheel_term": "Overwhelmed",
     "parent_slug": "alqalaq",
-    "verse_count": 95
+    "verse_count": 160
   },
   {
     "id": 60,
@@ -477,7 +477,7 @@
     "name": "الهم",
     "wheel_term": "Worried",
     "parent_slug": "alqalaq",
-    "verse_count": 2300
+    "verse_count": 207
   },
   {
     "id": 61,
@@ -485,7 +485,7 @@
     "name": "الوجل",
     "wheel_term": "Insecure",
     "parent_slug": "alkhawf",
-    "verse_count": 357
+    "verse_count": 162
   },
   {
     "id": 62,
@@ -493,7 +493,7 @@
     "name": "النقص",
     "wheel_term": "Inadequate",
     "parent_slug": "alwajal",
-    "verse_count": 41
+    "verse_count": 160
   },
   {
     "id": 63,
@@ -501,7 +501,7 @@
     "name": "الصغار",
     "wheel_term": "Inferior",
     "parent_slug": "alwajal",
-    "verse_count": 6
+    "verse_count": 160
   },
   {
     "id": 64,
@@ -509,7 +509,7 @@
     "name": "الضعف",
     "wheel_term": "Weak",
     "parent_slug": "alkhawf",
-    "verse_count": 257
+    "verse_count": 195
   },
   {
     "id": 65,
@@ -517,7 +517,7 @@
     "name": "الهوان",
     "wheel_term": "Worthless",
     "parent_slug": "aldaf",
-    "verse_count": 100
+    "verse_count": 160
   },
   {
     "id": 66,
@@ -525,7 +525,7 @@
     "name": "الضآلة",
     "wheel_term": "Insignificant",
     "parent_slug": "aldaf",
-    "verse_count": 16
+    "verse_count": 160
   },
   {
     "id": 67,
@@ -533,7 +533,7 @@
     "name": "الصد",
     "wheel_term": "Rejected",
     "parent_slug": "alkhawf",
-    "verse_count": 414
+    "verse_count": 160
   },
   {
     "id": 68,
@@ -541,7 +541,7 @@
     "name": "الإقصاء",
     "wheel_term": "Excluded",
     "parent_slug": "alsadd",
-    "verse_count": 21
+    "verse_count": 161
   },
   {
     "id": 69,
@@ -549,7 +549,7 @@
     "name": "الخشية",
     "wheel_term": "Threatened",
     "parent_slug": "alkhawf",
-    "verse_count": 59
+    "verse_count": 221
   },
   {
     "id": 70,
@@ -557,7 +557,7 @@
     "name": "الاضطراب",
     "wheel_term": "Nervous",
     "parent_slug": "alkhashya",
-    "verse_count": 12
+    "verse_count": 161
   },
   {
     "id": 71,
@@ -565,7 +565,7 @@
     "name": "الانكشاف",
     "wheel_term": "Exposed",
     "parent_slug": "alkhashya",
-    "verse_count": 12
+    "verse_count": 160
   },
   {
     "id": 72,
@@ -573,7 +573,7 @@
     "name": "الغضب",
     "wheel_term": "Angry",
     "parent_slug": null,
-    "verse_count": 9366
+    "verse_count": 367
   },
   {
     "id": 73,
@@ -581,7 +581,7 @@
     "name": "الخذلان",
     "wheel_term": "Let down",
     "parent_slug": "alghadab",
-    "verse_count": 2402
+    "verse_count": 211
   },
   {
     "id": 74,
@@ -589,7 +589,7 @@
     "name": "الغدر",
     "wheel_term": "Betrayed",
     "parent_slug": "alkhidhlan",
-    "verse_count": 871
+    "verse_count": 165
   },
   {
     "id": 75,
@@ -597,7 +597,7 @@
     "name": "الامتعاض",
     "wheel_term": "Resentful",
     "parent_slug": "alkhidhlan",
-    "verse_count": 1602
+    "verse_count": 160
   },
   {
     "id": 76,
@@ -605,7 +605,7 @@
     "name": "الذل",
     "wheel_term": "Humiliated",
     "parent_slug": "alghadab",
-    "verse_count": 899
+    "verse_count": 161
   },
   {
     "id": 77,
@@ -613,7 +613,7 @@
     "name": "الازدراء",
     "wheel_term": "Disrespected",
     "parent_slug": "aldhull",
-    "verse_count": 402
+    "verse_count": 168
   },
   {
     "id": 78,
@@ -621,7 +621,7 @@
     "name": "السخرية",
     "wheel_term": "Ridiculed",
     "parent_slug": "aldhull",
-    "verse_count": 225
+    "verse_count": 191
   },
   {
     "id": 79,
@@ -629,7 +629,7 @@
     "name": "الحقد",
     "wheel_term": "Bitter",
     "parent_slug": "alghadab",
-    "verse_count": 1076
+    "verse_count": 160
   },
   {
     "id": 80,
@@ -637,7 +637,7 @@
     "name": "النقمة",
     "wheel_term": "Indignant",
     "parent_slug": "alhiqd",
-    "verse_count": 785
+    "verse_count": 163
   },
   {
     "id": 81,
@@ -645,7 +645,7 @@
     "name": "الانتهاك",
     "wheel_term": "Violated",
     "parent_slug": "alhiqd",
-    "verse_count": 25
+    "verse_count": 161
   },
   {
     "id": 82,
@@ -653,7 +653,7 @@
     "name": "السخط",
     "wheel_term": "Mad",
     "parent_slug": "alghadab",
-    "verse_count": 895
+    "verse_count": 213
   },
   {
     "id": 83,
@@ -661,7 +661,7 @@
     "name": "الغيظ",
     "wheel_term": "Furious",
     "parent_slug": "alsukht",
-    "verse_count": 462
+    "verse_count": 160
   },
   {
     "id": 84,
@@ -669,7 +669,7 @@
     "name": "الغيرة",
     "wheel_term": "Jealous",
     "parent_slug": "alsukht",
-    "verse_count": 412
+    "verse_count": 162
   },
   {
     "id": 85,
@@ -677,7 +677,7 @@
     "name": "البطش",
     "wheel_term": "Aggressive",
     "parent_slug": "alghadab",
-    "verse_count": 493
+    "verse_count": 162
   },
   {
     "id": 86,
@@ -685,7 +685,7 @@
     "name": "الاستفزاز",
     "wheel_term": "Provoked",
     "parent_slug": "albatsh",
-    "verse_count": 83
+    "verse_count": 160
   },
   {
     "id": 87,
@@ -693,7 +693,7 @@
     "name": "العداوة",
     "wheel_term": "Hostile",
     "parent_slug": "albatsh",
-    "verse_count": 383
+    "verse_count": 160
   },
   {
     "id": 88,
@@ -701,7 +701,7 @@
     "name": "الإحباط",
     "wheel_term": "Frustrated",
     "parent_slug": "alghadab",
-    "verse_count": 329
+    "verse_count": 164
   },
   {
     "id": 89,
@@ -709,7 +709,7 @@
     "name": "الحنق",
     "wheel_term": "Infuriated",
     "parent_slug": "alihbat",
-    "verse_count": 15
+    "verse_count": 160
   },
   {
     "id": 90,
@@ -717,7 +717,7 @@
     "name": "التبرم",
     "wheel_term": "Annoyed",
     "parent_slug": "alihbat",
-    "verse_count": 296
+    "verse_count": 161
   },
   {
     "id": 91,
@@ -725,7 +725,7 @@
     "name": "الجفاء",
     "wheel_term": "Distant",
     "parent_slug": "alghadab",
-    "verse_count": 393
+    "verse_count": 190
   },
   {
     "id": 92,
@@ -733,7 +733,7 @@
     "name": "الانطواء",
     "wheel_term": "Withdrawn",
     "parent_slug": "aljafa",
-    "verse_count": 74
+    "verse_count": 159
   },
   {
     "id": 93,
@@ -741,7 +741,7 @@
     "name": "التبلد",
     "wheel_term": "Numb",
     "parent_slug": "aljafa",
-    "verse_count": 3
+    "verse_count": 161
   },
   {
     "id": 94,
@@ -749,7 +749,7 @@
     "name": "الانتقاد",
     "wheel_term": "Critical",
     "parent_slug": "alghadab",
-    "verse_count": 954
+    "verse_count": 185
   },
   {
     "id": 95,
@@ -757,7 +757,7 @@
     "name": "الشك",
     "wheel_term": "Skeptical",
     "parent_slug": "alintiqad",
-    "verse_count": 183
+    "verse_count": 165
   },
   {
     "id": 96,
@@ -765,7 +765,7 @@
     "name": "الاستهانة",
     "wheel_term": "Dismissive",
     "parent_slug": "alintiqad",
-    "verse_count": 628
+    "verse_count": 160
   },
   {
     "id": 97,
@@ -773,7 +773,7 @@
     "name": "الاشمئزاز",
     "wheel_term": "Disgusted",
     "parent_slug": null,
-    "verse_count": 4308
+    "verse_count": 267
   },
   {
     "id": 98,
@@ -781,7 +781,7 @@
     "name": "الاستنكار",
     "wheel_term": "Disapproving",
     "parent_slug": "alishmizaz",
-    "verse_count": 3596
+    "verse_count": 238
   },
   {
     "id": 99,
@@ -789,7 +789,7 @@
     "name": "اللوم",
     "wheel_term": "Judgmental",
     "parent_slug": "alistinkar",
-    "verse_count": 220
+    "verse_count": 180
   },
   {
     "id": 100,
@@ -797,7 +797,7 @@
     "name": "الخجل",
     "wheel_term": "Embarrassed",
     "parent_slug": "alistinkar",
-    "verse_count": 375
+    "verse_count": 161
   },
   {
     "id": 101,
@@ -805,7 +805,7 @@
     "name": "الخيبة",
     "wheel_term": "Disappointed",
     "parent_slug": "alishmizaz",
-    "verse_count": 290
+    "verse_count": 164
   },
   {
     "id": 102,
@@ -813,7 +813,7 @@
     "name": "الاستفظاع",
     "wheel_term": "Appalled",
     "parent_slug": "alkhayba",
-    "verse_count": 168
+    "verse_count": 161
   },
   {
     "id": 103,
@@ -821,7 +821,7 @@
     "name": "التقزز",
     "wheel_term": "Revolted",
     "parent_slug": "alkhayba",
-    "verse_count": 12
+    "verse_count": 160
   },
   {
     "id": 104,
@@ -829,7 +829,7 @@
     "name": "الاستقباح",
     "wheel_term": "Awful",
     "parent_slug": "alishmizaz",
-    "verse_count": 123
+    "verse_count": 161
   },
   {
     "id": 105,
@@ -837,7 +837,7 @@
     "name": "الغثيان",
     "wheel_term": "Nauseated",
     "parent_slug": "alistiqbah",
-    "verse_count": 1
+    "verse_count": 161
   },
   {
     "id": 106,
@@ -845,7 +845,7 @@
     "name": "البغض",
     "wheel_term": "Detestable",
     "parent_slug": "alistiqbah",
-    "verse_count": 106
+    "verse_count": 160
   },
   {
     "id": 107,
@@ -853,7 +853,7 @@
     "name": "النفور",
     "wheel_term": "Repelled",
     "parent_slug": "alishmizaz",
-    "verse_count": 146
+    "verse_count": 176
   },
   {
     "id": 108,
@@ -861,7 +861,7 @@
     "name": "الهول",
     "wheel_term": "Horrified",
     "parent_slug": "alnufur",
-    "verse_count": 50
+    "verse_count": 160
   },
   {
     "id": 109,
@@ -869,7 +869,7 @@
     "name": "التردد",
     "wheel_term": "Hesitant",
     "parent_slug": "alnufur",
-    "verse_count": 17
+    "verse_count": 158
   },
   {
     "id": 110,
@@ -877,7 +877,7 @@
     "name": "الحزن",
     "wheel_term": "Sad",
     "parent_slug": null,
-    "verse_count": 48857
+    "verse_count": 889
   },
   {
     "id": 111,
@@ -885,7 +885,7 @@
     "name": "الألم",
     "wheel_term": "Hurt",
     "parent_slug": "alhuzn",
-    "verse_count": 3354
+    "verse_count": 373
   },
   {
     "id": 112,
@@ -893,7 +893,7 @@
     "name": "الحرج",
     "wheel_term": "Embarrassed",
     "parent_slug": "alalam",
-    "verse_count": 19
+    "verse_count": 160
   },
   {
     "id": 113,
@@ -901,7 +901,7 @@
     "name": "الكآبة",
     "wheel_term": "Depressed",
     "parent_slug": "alhuzn",
-    "verse_count": 153
+    "verse_count": 161
   },
   {
     "id": 114,
@@ -909,7 +909,7 @@
     "name": "الانكسار",
     "wheel_term": "Inferior",
     "parent_slug": "alkaaba",
-    "verse_count": 7
+    "verse_count": 199
   },
   {
     "id": 115,
@@ -917,7 +917,7 @@
     "name": "الفراغ",
     "wheel_term": "Empty",
     "parent_slug": "alkaaba",
-    "verse_count": 1
+    "verse_count": 161
   },
   {
     "id": 116,
@@ -925,7 +925,7 @@
     "name": "الذنب",
     "wheel_term": "Guilty",
     "parent_slug": "alhuzn",
-    "verse_count": 1471
+    "verse_count": 163
   },
   {
     "id": 117,
@@ -933,7 +933,7 @@
     "name": "الخزي",
     "wheel_term": "Ashamed",
     "parent_slug": "aldhanb",
-    "verse_count": 75
+    "verse_count": 161
   },
   {
     "id": 118,
@@ -941,7 +941,7 @@
     "name": "الندم",
     "wheel_term": "Remorseful",
     "parent_slug": "aldhanb",
-    "verse_count": 1213
+    "verse_count": 226
   },
   {
     "id": 119,
@@ -949,7 +949,7 @@
     "name": "اليأس",
     "wheel_term": "Despair",
     "parent_slug": "alhuzn",
-    "verse_count": 7200
+    "verse_count": 166
   },
   {
     "id": 120,
@@ -957,7 +957,7 @@
     "name": "الأسى",
     "wheel_term": "Grief",
     "parent_slug": "alyas",
-    "verse_count": 5992
+    "verse_count": 479
   },
   {
     "id": 121,
@@ -965,7 +965,7 @@
     "name": "العجز",
     "wheel_term": "Powerless",
     "parent_slug": "alyas",
-    "verse_count": 241
+    "verse_count": 165
   },
   {
     "id": 122,
@@ -973,7 +973,7 @@
     "name": "الوهن",
     "wheel_term": "Vulnerable",
     "parent_slug": "alhuzn",
-    "verse_count": 425
+    "verse_count": 162
   },
   {
     "id": 123,
@@ -981,7 +981,7 @@
     "name": "الضيم",
     "wheel_term": "Victimised",
     "parent_slug": "alwahn",
-    "verse_count": 166
+    "verse_count": 165
   },
   {
     "id": 124,
@@ -989,7 +989,7 @@
     "name": "الهشاشة",
     "wheel_term": "Fragile",
     "parent_slug": "alwahn",
-    "verse_count": 2
+    "verse_count": 159
   },
   {
     "id": 125,
@@ -997,7 +997,7 @@
     "name": "الوحشة",
     "wheel_term": "Lonely",
     "parent_slug": "alhuzn",
-    "verse_count": 1923
+    "verse_count": 248
   },
   {
     "id": 126,
@@ -1005,7 +1005,7 @@
     "name": "العزلة",
     "wheel_term": "Isolated",
     "parent_slug": "alwahsha",
-    "verse_count": 106
+    "verse_count": 163
   },
   {
     "id": 127,
@@ -1013,6 +1013,6 @@
     "name": "الهجر",
     "wheel_term": "Abandoned",
     "parent_slug": "alwahsha",
-    "verse_count": 616
+    "verse_count": 258
   }
 ]
