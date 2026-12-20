@@ -7,10 +7,10 @@
 ### ✦ «ديوان العرب» — أكبر موسوعة ومكتبة شعر عربي مفتوحة المصدر للمطوّرين والباحثين والذكاء الاصطناعي ✦
 
 <p>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/tag/v2.0.0"><img src="assets/badges/hero-release.png" width="162" height="28" alt="الإصدار الرسمي v2.0.0" /></a>
-  <a href="#formats"><img src="assets/badges/hero-formats.png" width="248" height="28" alt="الصيغ القياسية: SQLite · Parquet · JSONL" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/actions/workflows/build-and-publish-dataset.yml"><img src="assets/badges/hero-workflow.png" width="171" height="28" alt="البناء والتحقق الآلي عبر GitHub Actions" /></a>
-  <a href="LICENSE"><img src="assets/badges/hero-license.png" width="168" height="28" alt="رخصة مفتوحة MIT · Croissant" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/tag/v2.0.0"><img src="assets/badges/hero-release.png" width="132" height="26" alt="الإصدار الرسمي v2.0.0" /></a>
+  <a href="#formats"><img src="assets/badges/hero-formats.png" width="218" height="26" alt="الصيغ القياسية: SQLite · Parquet · JSONL" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/actions/workflows/build-and-publish-dataset.yml"><img src="assets/badges/hero-workflow.png" width="165" height="26" alt="البناء والتحقق الآلي عبر GitHub Actions" /></a>
+  <a href="LICENSE"><img src="assets/badges/hero-license.png" width="172" height="26" alt="رخصة مفتوحة MIT · Croissant" /></a>
 </p>
 
 <p>
@@ -50,13 +50,13 @@
 <div align="center">
 
 <p>
-  <img src="assets/badges/stat-verses.png" width="140" height="22" alt="الأبيات: ٥٬٦٣٣٬٦٩٠" />
-  <img src="assets/badges/stat-poems.png" width="132" height="22" alt="القصائد: ٣٣٩٬٧٣٣" />
-  <img src="assets/badges/stat-poets.png" width="136" height="22" alt="الشعراء: ١٧٬٢٤٥" />
-  <img src="assets/badges/stat-eras.png" width="122" height="22" alt="العصور: ١٣ عصراً" />
-  <img src="assets/badges/stat-meters.png" width="127" height="22" alt="البحور: ٤٧ بحراً" />
-  <img src="assets/badges/stat-collections.png" width="137" height="22" alt="المختارات: ١٦ مختارة" />
-  <img src="assets/badges/stat-feelings.png" width="135" height="22" alt="المشاعر: ١٢٧ شعوراً" />
+  <img src="assets/badges/stat-verses.png" width="95" height="22" alt="الأبيات: ٥٬٦٣٣٬٦٩٠" />
+  <img src="assets/badges/stat-poems.png" width="96" height="22" alt="القصائد: ٣٣٩٬٧٣٣" />
+  <img src="assets/badges/stat-poets.png" width="85" height="22" alt="الشعراء: ١٧٬٢٤٥" />
+  <img src="assets/badges/stat-eras.png" width="87" height="22" alt="العصور: ١٣ عصراً" />
+  <img src="assets/badges/stat-meters.png" width="82" height="22" alt="البحور: ٤٧ بحراً" />
+  <img src="assets/badges/stat-collections.png" width="99" height="22" alt="المختارات: ١٦ مختارة" />
+  <img src="assets/badges/stat-feelings.png" width="97" height="22" alt="المشاعر: ١٢٧ شعوراً" />
 </p>
 
 </div>
@@ -79,12 +79,15 @@
 <div align="center">
 
 <p>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-plain.db.xz"><img src="assets/cards/fmt-sqlite.png" width="260" height="124" alt="SQLite القياسية (UTF-8 + FTS5)" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.jsonl.zst"><img src="assets/cards/fmt-jsonl.png" width="260" height="124" alt="JSONL المتدفّق" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.parquet"><img src="assets/cards/fmt-parquet.png" width="260" height="124" alt="Apache Parquet" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems-by-era-json.tar.zst"><img src="assets/cards/fmt-json.png" width="260" height="124" alt="JSON مقسّم بالعصور" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.csv.zst"><img src="assets/cards/fmt-csv.png" width="260" height="124" alt="CSV ومخططات SQL" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/corpus-plain-text.txt.zst"><img src="assets/cards/fmt-text.png" width="260" height="124" alt="المتن النصّي الصريح" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-plain.db.xz"><img src="assets/cards/fmt-sqlite.png" width="160" height="82" alt="SQLite القياسية (UTF-8 + FTS5)" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-compact.db.xz"><img src="assets/cards/fmt-sqlite-compact.png" width="160" height="82" alt="SQLite المحمولة فائقة الضغط" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.parquet"><img src="assets/cards/fmt-parquet.png" width="160" height="82" alt="Apache Parquet" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.jsonl.zst"><img src="assets/cards/fmt-jsonl.png" width="160" height="82" alt="JSONL المتدفّق" /></a>
+  <br />
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems-by-era-json.tar.zst"><img src="assets/cards/fmt-json.png" width="160" height="82" alt="JSON مقسّم بالعصور" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.csv.zst"><img src="assets/cards/fmt-csv.png" width="160" height="82" alt="CSV ومخططات SQL" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/collections.json"><img src="assets/cards/fmt-feelings.png" width="160" height="82" alt="المشاعر والمختارات الأدبية" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/corpus-plain-text.txt.zst"><img src="assets/cards/fmt-text.png" width="160" height="82" alt="المتن النصّي الصريح" /></a>
 </p>
 
 </div>
@@ -248,9 +251,9 @@ node examples/node_poetry_api.mjs
 صُمِّم وطُوِّر مشروع **ديوان العرب** لخدمة الضاد والباحثين والمطوّرين حول العالم بواسطة **[hzifa33](https://hzifa33.com)**
 
 <p>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/tag/v2.0.0"><img src="assets/badges/footer-release.png" width="132" height="22" alt="إصدار الديوان — v2.0.0" /></a>
-  <a href="LICENSE"><img src="assets/badges/footer-license.png" width="127" height="22" alt="الترخيص المفتوح — MIT" /></a>
-  <a href="https://hzifa33.com"><img src="assets/badges/footer-dev.png" width="145" height="22" alt="تطوير وإشراف — hzifa33.com" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/tag/v2.0.0"><img src="assets/badges/footer-release.png" width="108" height="22" alt="إصدار الديوان — v2.0.0" /></a>
+  <a href="LICENSE"><img src="assets/badges/footer-license.png" width="106" height="22" alt="الترخيص المفتوح — MIT" /></a>
+  <a href="https://hzifa33.com"><img src="assets/badges/footer-dev.png" width="129" height="22" alt="تطوير وإشراف — hzifa33.com" /></a>
 </p>
 
 </div>

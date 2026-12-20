@@ -38,12 +38,15 @@ Click any format card below to download directly, or browse all **21 SHA-256 ver
 <div align="center">
 
 <p>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-plain.db.xz"><img src="assets/cards/en/fmt-sqlite.png" width="260" height="124" alt="SQLite (UTF-8 + FTS5)" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.jsonl.zst"><img src="assets/cards/en/fmt-jsonl.png" width="260" height="124" alt="Streaming JSONL" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.parquet"><img src="assets/cards/en/fmt-parquet.png" width="260" height="124" alt="Apache Parquet" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems-by-era-json.tar.zst"><img src="assets/cards/en/fmt-json.png" width="260" height="124" alt="JSON by Era" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.csv.zst"><img src="assets/cards/en/fmt-csv.png" width="260" height="124" alt="CSV & SQL DDL" /></a>
-  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/corpus-plain-text.txt.zst"><img src="assets/cards/en/fmt-text.png" width="260" height="124" alt="Plain Text Corpus" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-plain.db.xz"><img src="assets/cards/en/fmt-sqlite.png" width="160" height="82" alt="SQLite UTF-8 + FTS5" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-compact.db.xz"><img src="assets/cards/en/fmt-sqlite-compact.png" width="160" height="82" alt="SQLite Mobile Compact" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.parquet"><img src="assets/cards/en/fmt-parquet.png" width="160" height="82" alt="Apache Parquet" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.jsonl.zst"><img src="assets/cards/en/fmt-jsonl.png" width="160" height="82" alt="Streaming JSONL" /></a>
+  <br />
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems-by-era-json.tar.zst"><img src="assets/cards/en/fmt-json.png" width="160" height="82" alt="JSON by Era" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.csv.zst"><img src="assets/cards/en/fmt-csv.png" width="160" height="82" alt="CSV & SQL DDL" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/collections.json"><img src="assets/cards/en/fmt-feelings.png" width="160" height="82" alt="Feelings & Anthologies" /></a>
+  <a href="https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/corpus-plain-text.txt.zst"><img src="assets/cards/en/fmt-text.png" width="160" height="82" alt="Plain Text Corpus" /></a>
 </p>
 
 </div>
