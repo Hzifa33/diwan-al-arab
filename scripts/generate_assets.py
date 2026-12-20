@@ -10,9 +10,9 @@ import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-ASSETS_DIR = Path("/data/data/com.termux/files/home/diwan-al-arab/assets")
-FONTS_AR = Path("/data/data/com.termux/files/home/bayt-al-qaseed/assets/fonts")
-FONTS_EN = Path("/data/data/com.termux/files/home/amadeus_guide/fonts")
+ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+FONTS_AR = ASSETS_DIR / "fonts"
+FONTS_EN = ASSETS_DIR / "fonts"
 
 # Palette — Royal Andalusian Deep-Emerald & Antique Gold
 BG_DARK = (9, 17, 15, 255)
@@ -201,6 +201,74 @@ def build_hero_banner() -> None:
         draw.text((cx, y0 + 96), sub, font=F_AR_SM, fill=MUTED_TEXT, anchor="mm", direction="rtl")
 
     im.save(ASSETS_DIR / "hero-banner.png", optimize=True)
+
+
+def build_social_preview() -> None:
+    """Generates a 1280x640 Open Graph / GitHub Social Preview banner."""
+    w, h = 1280, 640
+    im = make_manuscript_canvas(w, h)
+
+    wm = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    wdraw = ImageDraw.Draw(wm)
+    water_col = (212, 175, 106, 18)
+    wdraw.text((640, 155), "الشِّعْرُ دِيوَانُ العَرَبِ وَخِزَانَةُ حِكْمَتِهَا", font=F_AMIRI_WATER, fill=water_col, anchor="mm", direction="rtl")
+    wdraw.text((640, 325), "عَلَى قَدْرِ أَهْلِ العَزْمِ تَأْتِي العَزَائِمُ", font=F_AMIRI_WATER, fill=(62, 189, 147, 16), anchor="mm", direction="rtl")
+    im = Image.alpha_composite(im, wm)
+    draw = ImageDraw.Draw(im)
+
+    draw.rounded_rectangle([54, 48, 336, 88], radius=20, fill=BG_PILL, outline=GOLD_MUTED, width=1)
+    draw.text((195, 68), "الإصدار الرسمي v2.0.0 · MIT", font=F_AR_SM, fill=GOLD_BRIGHT, anchor="mm", direction="rtl")
+
+    draw.rounded_rectangle([900, 48, 1226, 88], radius=20, fill=BG_PILL, outline=GOLD_MUTED, width=1)
+    draw.text((1063, 68), "SQLite · Parquet · JSONL · CSV", font=F_MONO_SM, fill=EMERALD_ACCENT, anchor="mm")
+
+    draw_emblem(im, 640, 120, size=94)
+
+    draw.text((640, 238), "ديوان العرب", font=F_RUQAA_HERO, fill=GOLD_BRIGHT, anchor="mm", direction="rtl")
+    draw.text(
+        (640, 316),
+        "أكبر مكتبة وموسوعة شعر عربي مفتوحة المصدر للمطوّرين والباحثين والذكاء الاصطناعي",
+        font=F_AMIRI_SUB,
+        fill=CREAM_TEXT,
+        anchor="mm",
+        direction="rtl",
+    )
+    draw.text(
+        (640, 360),
+        "Diwan Al-Arab — The Largest Open-Source Arabic Poetry Corpus",
+        font=F_EN_H3,
+        fill=MUTED_TEXT,
+        anchor="mm",
+    )
+
+    draw.line([(400, 396), (622, 396)], fill=GOLD_LINE, width=1)
+    draw_diamond(draw, 640, 396, 5, fill=EMERALD_ACCENT)
+    draw.line([(658, 396), (880, 396)], fill=GOLD_LINE, width=1)
+
+    stats = [
+        ("٥٫٦٣ مليون", "بيت شعري مشكول", EMERALD_ACCENT),
+        ("٣٣٩٬٧٣٣", "قصيدة فريدة", GOLD_BRIGHT),
+        ("١٧٬٢٤٥", "شاعراً وشاعرة", GOLD_BRIGHT),
+        ("٢١ ملفاً", "١٦ مختارة · ١٢٧ شعوراً", EMERALD_ACCENT),
+    ]
+    card_w, card_h = 266, 134
+    gap = 24
+    total_w = 4 * card_w + 3 * gap
+    start_x = (w - total_w) // 2
+    y0 = 432
+
+    for idx, (big, sub, top_col) in enumerate(stats):
+        col_pos = 3 - idx
+        x0 = start_x + col_pos * (card_w + gap)
+        x1 = x0 + card_w
+        y1 = y0 + card_h
+        draw.rounded_rectangle([x0, y0, x1, y1], radius=18, fill=BG_CARD, outline=(212, 175, 106, 115), width=1)
+        draw.line([(x0 + 44, y0 + 1), (x1 - 44, y0 + 1)], fill=top_col, width=3)
+        cx = (x0 + x1) // 2
+        draw.text((cx, y0 + 48), big, font=F_AR_STAT, fill=GOLD_BRIGHT, anchor="mm", direction="rtl")
+        draw.text((cx, y0 + 96), sub, font=F_AR_SM, fill=MUTED_TEXT, anchor="mm", direction="rtl")
+
+    im.save(ASSETS_DIR / "social-preview.png", optimize=True)
 
 
 def build_schema_diagram() -> None:
@@ -424,12 +492,12 @@ def build_format_cards() -> None:
     w, h = 520, 248
 
     ar_specs = [
-        ("fmt-sqlite.png", "SQLite القياسية", "FTS5 + UTF-8", "نص عربي صريح مع فهارس بحث فوري", "والمختارات وأطلس المشاعر للتطبيقات", "diwan-al-arab-plain.db.xz", "db", (86, 172, 214, 255)),
-        ("fmt-jsonl.png", "JSONL المتدفّق", "NDJSON · Zstd", "سطر مستقل لكل قصيدة أو بيت أو شعور", "للمعالجة المتدفّقة دون استهلاك الذاكرة", "poems.jsonl.zst", "jsonl", EMERALD_ACCENT),
-        ("fmt-parquet.png", "Apache Parquet", "Columnar", "تخزين عمودي مضغوط للاستعلام السريع", "وتحليل ملايين الأبيات وتدريب النماذج", "poems.parquet", "parquet", (186, 138, 232, 255)),
-        ("fmt-json.png", "JSON بالعصور", "13 Era Files", "١٣ ملفاً مستقلاً حسب العصر الأدبي", "مع المختارات الأدبية وجداول التصنيف", "poems-by-era-json.tar.zst", "json", GOLD_BRIGHT),
-        ("fmt-csv.png", "CSV و SQL", "RFC-4180", "جداول قياسية مع مخطّطات وسكربتات", "استيراد فوري لـ PostgreSQL و MySQL", "poems.csv.zst", "csv", (230, 152, 98, 255)),
-        ("fmt-text.png", "المتن النصّي", "LLM Corpus", "النص الكامل للديوان منسّقاً ونظيفاً", "لتدريب النماذج اللغوية ومعالجة العربية", "corpus-plain-text.txt.zst", "text", (116, 204, 156, 255)),
+        ("fmt-sqlite.png", "SQLite القياسية", "191 MB · FTS5", "نص عربي صريح مع فهارس بحث فوري", "والمختارات وأطلس المشاعر للتطبيقات", "diwan-al-arab-plain.db.xz", "db", (86, 172, 214, 255)),
+        ("fmt-jsonl.png", "JSONL المتدفّق", "167 MB · Zstd", "سطر مستقل لكل قصيدة أو بيت أو شعور", "للمعالجة المتدفّقة دون استهلاك الذاكرة", "poems.jsonl.zst", "jsonl", EMERALD_ACCENT),
+        ("fmt-parquet.png", "Apache Parquet", "163 MB · Zstd", "تخزين عمودي مضغوط للاستعلام السريع", "وتحليل ملايين الأبيات وتدريب النماذج", "poems.parquet", "parquet", (186, 138, 232, 255)),
+        ("fmt-json.png", "JSON بالعصور", "163 MB · 13 Eras", "١٣ ملفاً مستقلاً حسب العصر الأدبي", "مع المختارات الأدبية وجداول التصنيف", "poems-by-era-json.tar.zst", "json", GOLD_BRIGHT),
+        ("fmt-csv.png", "CSV و SQL", "153 MB · DDL", "جداول قياسية مع مخطّطات وسكربتات", "استيراد فوري لـ PostgreSQL و MySQL", "poems.csv.zst", "csv", (230, 152, 98, 255)),
+        ("fmt-text.png", "المتن النصّي", "149 MB · LLM", "النص الكامل للديوان منسّقاً ونظيفاً", "لتدريب النماذج اللغوية ومعالجة العربية", "corpus-plain-text.txt.zst", "text", (116, 204, 156, 255)),
     ]
 
     for fname, title, badge, l1, l2, asset_file, icon_kind, accent in ar_specs:
@@ -466,12 +534,12 @@ def build_format_cards() -> None:
         im.save(ASSETS_DIR / "cards" / fname, optimize=True)
 
     en_specs = [
-        ("fmt-sqlite.png", "SQLite (UTF-8)", "FTS5 Ready", "Plain UTF-8 Arabic text with full-text", "FTS5 search, anthologies & feelings", "diwan-al-arab-plain.db.xz", "db", (86, 172, 214, 255)),
-        ("fmt-jsonl.png", "Streaming JSONL", "NDJSON · Zstd", "One JSON record per poem, verse, or", "feeling for constant-RAM streaming", "poems.jsonl.zst", "jsonl", EMERALD_ACCENT),
-        ("fmt-parquet.png", "Apache Parquet", "Columnar", "High-speed Zstd columnar storage for", "DuckDB analytics & Hugging Face ML", "poems.parquet", "parquet", (186, 138, 232, 255)),
-        ("fmt-json.png", "JSON by Era", "13 Era Files", "Partitioned JSON arrays across 13", "literary eras + 16 curated anthologies", "poems-by-era-json.tar.zst", "json", GOLD_BRIGHT),
-        ("fmt-csv.png", "CSV & SQL DDL", "RFC-4180", "Standard CSV tables paired with ready", "PostgreSQL & MySQL schemas & loaders", "poems.csv.zst", "csv", (230, 152, 98, 255)),
-        ("fmt-text.png", "Plain Text Corpus", "LLM Ready", "Clean formatted Arabic poetry corpus", "for LLM pretraining, NLP & RAG", "corpus-plain-text.txt.zst", "text", (116, 204, 156, 255)),
+        ("fmt-sqlite.png", "SQLite (UTF-8)", "191 MB · FTS5", "Plain UTF-8 Arabic text with full-text", "FTS5 search, anthologies & feelings", "diwan-al-arab-plain.db.xz", "db", (86, 172, 214, 255)),
+        ("fmt-jsonl.png", "Streaming JSONL", "167 MB · Zstd", "One JSON record per poem, verse, or", "feeling for constant-RAM streaming", "poems.jsonl.zst", "jsonl", EMERALD_ACCENT),
+        ("fmt-parquet.png", "Apache Parquet", "163 MB · Zstd", "High-speed Zstd columnar storage for", "DuckDB analytics & Hugging Face ML", "poems.parquet", "parquet", (186, 138, 232, 255)),
+        ("fmt-json.png", "JSON by Era", "163 MB · 13 Eras", "Partitioned JSON arrays across 13", "literary eras + 16 curated anthologies", "poems-by-era-json.tar.zst", "json", GOLD_BRIGHT),
+        ("fmt-csv.png", "CSV & SQL DDL", "153 MB · DDL", "Standard CSV tables paired with ready", "PostgreSQL & MySQL schemas & loaders", "poems.csv.zst", "csv", (230, 152, 98, 255)),
+        ("fmt-text.png", "Plain Text Corpus", "149 MB · LLM", "Clean formatted Arabic poetry corpus", "for LLM pretraining, NLP & RAG", "corpus-plain-text.txt.zst", "text", (116, 204, 156, 255)),
     ]
 
     for fname, title, badge, l1, l2, asset_file, icon_kind, accent in en_specs:
@@ -581,6 +649,7 @@ def build_badges() -> None:
 
 if __name__ == "__main__":
     build_hero_banner()
+    build_social_preview()
     build_schema_diagram()
     build_formats_showcase()
     build_format_cards()

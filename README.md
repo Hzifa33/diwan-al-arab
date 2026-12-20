@@ -93,22 +93,22 @@
 <summary><img src="assets/icons/package.svg" width="16" height="16" alt="" /> &nbsp;<b>عرض القائمة الكاملة لملفات الإصدار (٢١ ملفاً)</b></summary>
 
 - **قواعد بيانات SQLite:**
-  - [`diwan-al-arab-plain.db.xz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-plain.db.xz) — نصّ `UTF-8` صريح بالكامل مع فهارس البحث الفوري `FTS5` وجداول المختارات والمشاعر.
-  - [`diwan-al-arab-compact.db.xz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-compact.db.xz) — النسخة المحمولة فائقة الضغط (`~130 MB`) بترميز البايت الواحد `arabic1b`.
+  - [`diwan-al-arab-plain.db.xz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-plain.db.xz) (`191.2 MB`) — نصّ `UTF-8` صريح بالكامل مع فهارس البحث الفوري `FTS5` وجداول المختارات والمشاعر.
+  - [`diwan-al-arab-compact.db.xz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/diwan-al-arab-compact.db.xz) (`134.6 MB`) — النسخة المحمولة فائقة الضغط بترميز البايت الواحد `arabic1b`.
 - **ملفات JSONL المتدفّقة:**
-  - [`poems.jsonl.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.jsonl.zst) — القصائد الكاملة (سطر لكل قصيدة).
-  - [`verses.jsonl.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/verses.jsonl.zst) — ٥٫٦٣ مليون بيت (سطر لكل بيت).
-  - [`poets.jsonl.gz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.jsonl.gz) — الشعراء وسيرهم الذاتية.
-  - [`feeling_verses.jsonl.gz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/feeling_verses.jsonl.gz) — ٢٦٬٣٧٧ بيتاً مصنّفاً حسب المشاعر.
+  - [`poems.jsonl.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.jsonl.zst) (`167.1 MB`) — القصائد الكاملة (سطر لكل قصيدة).
+  - [`verses.jsonl.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/verses.jsonl.zst) (`175.2 MB`) — ٥٫٦٣ مليون بيت (سطر لكل بيت).
+  - [`poets.jsonl.gz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.jsonl.gz) (`7.5 MB`) — الشعراء وسيرهم الذاتية.
+  - [`feeling_verses.jsonl.gz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/feeling_verses.jsonl.gz) (`1.7 MB`) — ٢٦٬٣٧٧ بيتاً مصنّفاً حسب المشاعر.
 - **ملفات JSON المهيكلة:**
-  - [`poems-by-era-json.tar.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems-by-era-json.tar.zst) — ١٣ ملفاً مستقلاً مقسّماً حسب العصر الأدبي.
-  - [`poets.json.gz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.json.gz) · [`collections.json`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/collections.json) · [`taxonomies.json`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/taxonomies.json) · [`featured_verses.json`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/featured_verses.json).
+  - [`poems-by-era-json.tar.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems-by-era-json.tar.zst) (`162.6 MB`) — ١٣ ملفاً مستقلاً مقسّماً حسب العصر الأدبي.
+  - [`poets.json.gz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.json.gz) (`7.5 MB`) · [`collections.json`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/collections.json) (`240 KB`) · [`taxonomies.json`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/taxonomies.json) (`37 KB`) · [`featured_verses.json`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/featured_verses.json) (`80 KB`).
 - **ملفات Apache Parquet العمودية:**
-  - [`poems.parquet`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.parquet) · [`verses.parquet`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/verses.parquet) · [`poets.parquet`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.parquet) · [`feeling_verses.parquet`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/feeling_verses.parquet).
+  - [`poems.parquet`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.parquet) (`162.7 MB`) · [`verses.parquet`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/verses.parquet) (`165.4 MB`) · [`poets.parquet`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.parquet) (`6.5 MB`) · [`feeling_verses.parquet`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/feeling_verses.parquet) (`1.0 MB`).
 - **ملفات CSV الجاهزة لقواعد البيانات:**
-  - [`poems.csv.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.csv.zst) · [`verses.csv.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/verses.csv.zst) · [`poets.csv.gz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.csv.gz) · [`feeling_verses.csv.gz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/feeling_verses.csv.gz) · [`featured_verses.csv`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/featured_verses.csv).
+  - [`poems.csv.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poems.csv.zst) (`153.4 MB`) · [`verses.csv.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/verses.csv.zst) (`161.2 MB`) · [`poets.csv.gz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/poets.csv.gz) (`7.2 MB`) · [`feeling_verses.csv.gz`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/feeling_verses.csv.gz) (`1.5 MB`) · [`featured_verses.csv`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/featured_verses.csv) (`45 KB`).
 - **المتن النصّي الصريح والبيانات الوصفية والتحقّق:**
-  - [`corpus-plain-text.txt.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/corpus-plain-text.txt.zst) · [`manifest.json`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/manifest.json) · [`croissant.json`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/croissant.json) · [`SHA256SUMS.txt`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/SHA256SUMS.txt).
+  - [`corpus-plain-text.txt.zst`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/corpus-plain-text.txt.zst) (`149.0 MB`) · [`manifest.json`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/manifest.json) · [`croissant.json`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/croissant.json) · [`SHA256SUMS.txt`](https://github.com/Hzifa33/diwan-al-arab/releases/download/v2.0.0/SHA256SUMS.txt).
 
 </details>
 
